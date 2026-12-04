@@ -32,7 +32,7 @@ OBBL_PAYPAL = ["data", "nome", "tipo", "lordo", "tariffa", "netto", "codice"]
 
 # ---------- Ordini del gestionale del sito (formato da fissare nella call di avvio) ----------
 ALIAS_ORDINI = {
-    "numero": ["Numero ordine", "N. ordine", "ID ordine", "Ordine", "Order ID", "Order Number"],
+    "numero": ["Numero ordine", "N. ordine", "ID ordine", "Ordine", "Ordine n.", "Ordine n", "Order #", "Order ID", "Order Number"],
     "data": ["Data ordine", "Data", "Order Date"],
     "data_pagamento": ["Data pagamento", "Paid Date", "Data completamento", "Completed Date"],
     "stato": ["Stato ordine", "Stato", "Order Status"],
@@ -43,11 +43,11 @@ ALIAS_ORDINI = {
     "azienda": ["Azienda (fatturazione)", "Azienda", "Società", "Ragione sociale", "Billing Company"],
     "piva": ["Partita IVA", "P.IVA", "P. IVA", "VAT Number"],
     "metodo": ["Metodo di pagamento", "Pagamento", "Payment Method Title", "Payment Method"],
-    "articolo": ["Articolo", "Prodotto", "Voce", "Nome articolo", "Item Name", "Product Name"],
+    "articolo": ["Articolo", "Prodotto", "Voce", "Nome articolo", "Item Name", "Product Name", "Prodotto/prodotti", "Product(s)"],
     "descrizione": ["Descrizione articolo", "Descrizione", "Item Meta"],
-    "quantita": ["Quantità", "Qtà", "Quantity", "Qty"],
+    "quantita": ["Quantità", "Qtà", "Quantity", "Qty", "Elementi venduti", "Items Sold"],
     "totale_articolo": ["Totale articolo", "Totale riga", "Item Total", "Line Total"],
-    "totale": ["Totale ordine", "Totale", "Order Total"],
+    "totale": ["Totale ordine", "Totale", "Order Total", "Vendite nette", "Net Sales"],
 }
 OBBL_ORDINI = ["numero", "data", "stato", "totale", "articolo"]
 

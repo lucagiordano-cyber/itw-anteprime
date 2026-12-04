@@ -20,9 +20,9 @@
   "_descrizione_articolo_affidabile": "false finché l'export non mostra se una copia da 1 € è giornale storico o foto (richiesta a Dekoo). Con false ogni copia da 1 € va nei dubbi.",
 
   "stati_ordine": {
-    "completato": ["completato", "completata", "completed"],
+    "completato": ["completato", "completata", "completed", "in lavorazione", "processing"],
     "attesa": ["in attesa di pagamento", "in sospeso", "pending", "on-hold", "in attesa"],
-    "ignora": ["annullato", "annullata", "cancelled", "fallito", "non riuscito", "failed", "rimborsato", "refunded", "bozza", "draft"]
+    "ignora": ["annullato", "annullata", "cancelled", "fallito", "non riuscito", "failed", "rimborsato", "refunded", "parzialmente rimborsato", "bozza", "draft", "checkout-draft"]
   },
   "_stati_ordine": "DA_VERIFICARE: stati veri del gestionale e stato degli ordini pagati con bonifico. Uno stato non in elenco ferma il giro.",
 
