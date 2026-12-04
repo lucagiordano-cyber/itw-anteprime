@@ -1,0 +1,85 @@
+{
+  "_nota": "Più Otto · Secolo d'Italia. Regole dalle call con Fabrizia del 06/11 e 26/11/2026 (nota PROGETTI/Secolo-riconciliazione-PayPal-operativita.md §2). Le voci segnate DA_VERIFICARE si fissano nella call di avvio guardando i file veri.",
+  "versione": 1,
+
+  "voci": [
+    {"chiave": "sostenitore", "parole": ["sostenitore"], "prezzo": 3.50, "iva": 4,
+     "descrizione_fic": "Incasso abbonamento sostenitore"},
+    {"chiave": "abbonato", "parole": ["abbonato"], "prezzo": 1.50, "iva": 4,
+     "descrizione_fic": "Incasso abbonamento abbonato"},
+    {"chiave": "fedelissimo", "parole": ["fedelissimo"], "prezzo": 100.00, "iva": 4,
+     "descrizione_fic": "Incasso abbonamento fedelissimo"},
+    {"chiave": "giornale_storico", "parole": ["giornale storico"], "prezzo_unitario": 1.00, "iva": 4, "copia": true,
+     "descrizione_fic": "Incasso giornale storico"},
+    {"chiave": "giornale_digitale", "parole": ["giornale digitale"], "iva": 4,
+     "descrizione_fic": "Incasso giornale digitale"},
+    {"chiave": "foto", "parole": ["fotografia", "foto"], "prezzo_unitario": 1.00, "iva": 22, "copia": true, "sempre_dubbio": true,
+     "descrizione_fic": "Incasso fotografia"}
+  ],
+  "descrizione_articolo_affidabile": false,
+  "_descrizione_articolo_affidabile": "false finché l'export non mostra se una copia da 1 € è giornale storico o foto (richiesta a Dekoo). Con false ogni copia da 1 € va nei dubbi.",
+
+  "stati_ordine": {
+    "completato": ["completato", "completata", "completed"],
+    "attesa": ["in attesa di pagamento", "in sospeso", "pending", "on-hold", "in attesa"],
+    "ignora": ["annullato", "annullata", "cancelled", "fallito", "non riuscito", "failed", "rimborsato", "refunded", "bozza", "draft"]
+  },
+  "_stati_ordine": "DA_VERIFICARE: stati veri del gestionale e stato degli ordini pagati con bonifico. Uno stato non in elenco ferma il giro.",
+
+  "abbinamento": {
+    "giorni_dopo_ordine": 2,
+    "giorni_prima_ordine": 0,
+    "giorni_stesso_importo": 3,
+    "giorni_bonifico": 15
+  },
+
+  "paypal": {
+    "stati_completati": ["completata", "completato", "completed"],
+    "tipi_incasso": ["pagamento", "payment"],
+    "tipi_rimborso": ["rimborso", "storno", "refund", "reversal", "annullamento", "chargeback"],
+    "tipi_non_incasso": ["prelievo", "trasferimento", "conversione", "withdrawal", "transfer", "conversion", "blocco", "hold", "autorizzazione"],
+    "nomi_non_abbonamenti": ["DLVR"],
+    "valuta": "EUR"
+  },
+
+  "bonifici": {
+    "parola_bonifico": "BONIF",
+    "importo_max_da_tenere": 150.00,
+    "_importo_max_da_tenere": "Un bonifico in entrata non legato a ordini si tiene (15 giorni, per l'ordine che arriva in ritardo nell'export) solo se non supera questo importo; gli altri (pubblicità, clienti) si contano e basta, senza salvarne la causale.",
+    "registra_corrispettivo": true,
+    "_registra_corrispettivo": "DA_VERIFICARE: §2 dice «corrispettivo senza commissione», la call 26/11 fa pensare che i bonifici non stiano nei corrispettivi."
+  },
+
+  "fic": {
+    "base_url": "https://api-v2.fattureincloud.it",
+    "company_id": null,
+    "scrittura_abilitata": false,
+    "tipo_corrispettivo": "sales_receipt",
+    "centro_ricavo": "Abbonamenti on line",
+    "categoria_voce": null,
+    "conto_paypal_id": null,
+    "conto_bpm_id": null,
+    "iva_id": {"4": null, "22": null},
+    "codice_nella_descrizione": true,
+    "descrizione_commissione": "Commissione PayPal su abbonamento online",
+    "_fic": "DA_VERIFICARE nella call di avvio con «piu_otto.py configura» (sola lettura): conti PayPal e BPM, IVA 4% e 22%, tipo e centro di ricavo copiati da un corrispettivo vero di Fabrizia. scrittura_abilitata resta false fino alla prova insieme."
+  },
+
+  "conservazione": {
+    "giorni": 90,
+    "cancella_automatica": false,
+    "estratto_bpm_subito": true,
+    "_conservazione": "Nomina art. 28, Allegato I. Dati con i nomi (ordini, movimenti, liste, file) cancellati dopo 90 giorni; restano i registri senza nomi. Spenta finché Luca non approva l'eccezione alla regola R03 (cancellazione definitiva). estratto_bpm_subito: con la cancellazione accesa, l'estratto BPM si cancella appena letto (contiene tutto il conto)."
+  },
+
+  "automatico": {
+    "registra_live": false,
+    "_registra_live": "true solo dopo la prova insieme a Fabrizia: allora, appena lei scrive SI in B3, il giro automatico registra."
+  },
+
+  "fine_mese": {
+    "giorni_margine": 3,
+    "parole_corrispettivi_abbonamenti": ["abbonamento", "giornale", "fotografia"],
+    "copertura_minima_giorni": 3
+  }
+}

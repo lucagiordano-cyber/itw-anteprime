@@ -124,6 +124,91 @@ h1,h2,h3,.q,.bt,.ft,.st,.prod{text-wrap:balance}
 .seg i{background:var(--line)}
 @media (max-width:640px){.ans{font-size:16px;padding:8px 10px}}
 </style></head><body>
+
+<style>
+#carica{max-width:720px;margin:40px auto;padding:0 20px;font-family:inherit}
+#carica h1{font-size:30px;margin:0 0 8px}
+#carica p{color:#555;font-size:17px;line-height:1.5}
+#zona{border:3px dashed #b8c2d0;border-radius:14px;padding:40px 20px;text-align:center;margin:22px 0;cursor:pointer;font-size:18px;color:#3a4a60;background:#fafbfd}
+#zona.hot{border-color:#1f388c;background:#eef2fb}
+#elenco div{padding:10px 14px;background:#f4f6f9;border-radius:8px;margin:6px 0;font-size:16px}
+#vai{background:#1f388c;color:#fff;border:0;border-radius:10px;padding:14px 26px;font-size:18px;font-weight:700;cursor:pointer}
+#vai:disabled{opacity:.4;cursor:default}
+#stato{margin-top:16px;font-size:16px;color:#1f388c;white-space:pre-wrap}
+#stato.err{color:#b3261e}
+</style>
+<div id="carica">
+  <h1>Più Otto · carica i file del giorno</h1>
+  <p>Trascina qui il <b>report PayPal</b>, l'<b>export ordini</b> del sito e, se vuoi, i <b>movimenti BPM</b>. Il programma li legge qui, sul tuo computer: i file non vengono inviati a nessuno.</p>
+  <div id="zona">Trascina qui i file<br><small>oppure clicca per sceglierli</small></div>
+  <input type="file" id="scegli" multiple style="display:none">
+  <div id="elenco"></div>
+  <p><button id="vai" disabled>Prepara la lista</button></p>
+  <div id="stato"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script>
+(function(){
+  const FILE = [];
+  const zona = document.getElementById('zona'), scegli = document.getElementById('scegli'), vai = document.getElementById('vai'), st = document.getElementById('stato');
+  const PROG = ['config.json','po/__init__.py','po/abbina.py','po/base.py','po/esito.py','po/fic.py','po/finemese.py','po/giro.py','po/leggi.py','po/lista.py','po/pulizia.py','po/registro.py'];
+  function aggiungi(lista){ for (const f of lista) FILE.push(f); document.getElementById('elenco').innerHTML = FILE.map(f => '<div>📄 ' + E(f.name) + '</div>').join(''); vai.disabled = !FILE.length; }
+  zona.onclick = () => scegli.click();
+  scegli.onchange = e => aggiungi(e.target.files);
+  zona.ondragover = e => { e.preventDefault(); zona.classList.add('hot'); };
+  zona.ondragleave = () => zona.classList.remove('hot');
+  zona.ondrop = e => { e.preventDefault(); zona.classList.remove('hot'); aggiungi(e.dataTransfer.files); };
+  let py = null;
+  async function prepara(){
+    st.textContent = 'Avvio del programma (la prima volta circa 20 secondi)…';
+    py = await loadPyodide();
+    await py.loadPackage(['micropip', 'sqlite3']);
+    await py.runPythonAsync("import micropip\nawait micropip.install('openpyxl')");
+    py.FS.mkdirTree('/prog/po');
+    for (const p of PROG) { const t = await (await fetch('prog/' + p)).text(); py.FS.writeFile('/prog/' + p, t); }
+  }
+  vai.onclick = async () => {
+    vai.disabled = true; st.className = '';
+    try {
+      if (!py) await prepara();
+      st.textContent = 'Leggo i file e abbino incassi e ordini…';
+      try { py.FS.mkdirTree('/lavoro/arrivi/fine-mese'); } catch(e){}
+      for (const f of FILE) py.FS.writeFile('/lavoro/arrivi/' + f.name, new Uint8Array(await f.arrayBuffer()));
+      const r = JSON.parse(await py.runPythonAsync(`
+import sys, json, os
+sys.path.insert(0, '/prog')
+from po import giro as G, registro as R
+from po.base import carica_config
+c = G.giro('/lavoro', carica_config('/lavoro'))
+esito = open('/lavoro/ESITO-ULTIMO.txt', encoding='utf-8').read() if os.path.exists('/lavoro/ESITO-ULTIMO.txt') else ''
+reg = R.Registro('/lavoro/registro.sqlite')
+L = reg.ultimo_lotto()
+rows = reg.righe_lotto(L['codice']) if L else []
+json.dumps({'codice': c, 'rows': rows, 'esito': esito}, default=str)
+`));
+      if (!r.rows.length) { st.className = 'err'; st.textContent = r.esito || 'Nessuna riga: controlla i file.'; vai.disabled = false; return; }
+      riempi(r);
+      document.getElementById('carica').style.display = 'none';
+      render(); window.scrollTo(0, 0);
+    } catch (e) { st.className = 'err'; st.textContent = 'Il programma si è fermato: ' + (e.message || e).toString().split('\n').slice(-3).join(' '); vai.disabled = false; }
+  };
+  const num = x => parseFloat(x || 0);
+  const SRC = r => r.sorgente === 'paypal' ? 'PayPal' : 'Bonifico';
+  function riempi(r){
+    const rr = r.rows;
+    D.pronte = rr.filter(x => x.esito === 'pronta').map(x => ({nome:x.nome, src:SRC(x), ord:x.ordine, voce:(x.voci && x.voci[0] ? x.voci[0].chiave : ''), iva:(x.voci && x.voci[0] ? x.voci[0].iva + '%' : ''), lordo:num(x.lordo), comm:num(x.commissione)}));
+    D.dubbi = rr.filter(x => x.esito === 'dubbio').map(x => ({id:'r' + x.n, nome:x.nome, src:SRC(x), lordo:num(x.lordo), link:(x.ordine ? 'forse' : 'no'),
+      ord:(x.ordine ? {num:x.ordine, nome:(x.nome_ordine || ''), nota:''} : null), vuoto:'Nessun ordine', motivo:x.motivo, dom:'La registro?',
+      a:(x.registrabile ? {t:'Sì, registra', reg:true} : {t:'La faccio a mano', reg:false}), b:{t:'No, lascia fuori', reg:false}}));
+    D.fuori = rr.filter(x => x.esito !== 'pronta' && x.esito !== 'dubbio').map(x => ({nome:x.nome, src:SRC(x), lordo:num(x.lordo), perche:x.motivo || x.esito}));
+    D.attivare = rr.filter(x => x.attivare).map(x => ({ord:x.ordine, nome:x.nome, lordo:num(x.lordo)}));
+    const date = rr.map(x => x.data).filter(Boolean).sort();
+    window.SUB = 'I tuoi file' + (date.length ? ' · movimenti dal ' + date[0].split('-').reverse().join('/') + ' al ' + date[date.length-1].split('-').reverse().join('/') : '');
+    window.FOOT = rr.length + ' righe lette dal programma, nessuna inventata.';
+  }
+})();
+</script>
+<style>.tabs button[data-v="fm"]{display:none}</style>
 <div id="app"></div>
 <script>window.LOGO = '<svg role="img" aria-label="Secolo d\'Italia" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 55" xml:space="preserve"> <path style="fill:#1F388C;" d="M31.04,3.71c1.31,0,1.47-1.76,2.37-2.72h3.43v17.2h-3.02c-2.04-5.92-6.29-13.28-13.89-13.28 c-3.19,0-5.49,2.96-5.49,6.08c0,4.72,3.1,6.16,8.82,8.8c7.03,3.2,14.79,7.28,14.79,17.84c0,8.72-8.22,16.79-17.12,16.79 c-7.84,0-12.67-4.52-14.15-4.52s-2.7,1.76-3.51,3.36H0V34.54h2.7c3.51,7.44,8.1,14.77,15.78,14.77c3.19,0,6.68-2.58,6.68-5.7 c0-5.12-3.61-7.1-9.41-9.9C9.21,30.5,1.38,26.22,1.38,16.3c0-8.8,7.1-15.71,16.57-15.71C24.08,0.59,28.1,3.71,31.04,3.71z"/> <path style="fill:#1F388C;" d="M76.8,54.01H39.23v-4.94h4.29V6.6h-4.29V1.66h36.81l0.42,17.78H73.6C72.93,13.27,71,6.27,58.05,6.6H55.9 v18.19c6.98,0,9.01-1.41,9.43-6.43h2.76v17.39h-2.76c0-5.35-1.96-6.35-9.43-6.35v19.67h3.74C71.13,49.4,73.44,38.62,73.6,35.49 h3.19V54.01z"/> <path style="fill:#1F388C;" d="M143.77,0.59c-15.57,0-24.92,12.4-24.92,26.64c0,14.24,9.25,26.64,24.92,26.64 c15.57,0,24.92-12.4,24.92-26.64C168.69,12.99,159.35,0.59,143.77,0.59z M143.77,49.54c-6.43,0-7.8-4.56-7.8-22.32 c0-17.76,1.37-22.32,7.8-22.32c6.43,0,7.53,4.56,7.53,22.32C151.3,44.98,150.2,49.54,143.77,49.54z"/> <path style="fill:#1F388C;" d="M234.16,0.59c-15.57,0-24.92,12.4-24.92,26.64c0,14.24,9.25,26.64,24.92,26.64 c15.57,0,24.92-12.4,24.92-26.64C259.08,12.99,249.73,0.59,234.16,0.59z M234.16,49.54c-6.43,0-7.8-4.56-7.8-22.32 c0-17.76,1.37-22.32,7.8-22.32c6.43,0,7.53,4.56,7.53,22.32C241.69,44.98,240.59,49.54,234.16,49.54z"/> <path style="fill:#1F388C;" d="M203.47,27.69h3.45l-0.5,26.17h-38.29v-4.94h4.3V6.41h-4.3V1.47h23.06v4.94h-5.4v42.51h5.23 C197.58,48.92,202.46,36.01,203.47,27.69z"/> <path style="fill:#1F388C;" d="M112.62,41.99c-1.71,3.52-4.3,6.19-8.46,6.19c-8.25,0-8.66-12.88-8.66-21.76c0-13.44,1.31-21.52,7.27-21.52 c5.88,0,9.18,7.47,11.39,13.55h3.35l0.46-17.39h-3.59c-0.25,1.12-1.63,2.64-2.53,2.64c-2.45,0-3.43-3.12-9.56-3.12 c-14.54,0-24.64,11.29-24.64,27.76c0,16.15,10.67,25.84,23.91,25.84c8.58,0,13.2-5.07,15.58-10.39L112.62,41.99z"/> <path style="fill:#1F388C;" d="M302.77,14.44l0.12-2.19c-0.13-0.03-3.18-0.12-5.31,0.52c-1.81,0.54-8.02,6.68-14.32,13l-1.37,1.37 c-1.67,1.67-9.01,11.26-9.01,11.26c-0.5-0.3-2.08-0.92-3.35-0.31c-1.32,0.63-4.32,3.27-5.34,4.45c-1.13,1.31-5.01,5.54-4.66,6.87 c0.1,0.37,0.32,0.69,0.67,0.84c2.47,1.08,5.1-1.37,6.12-2.06c-0.73,1.27-1.17,2.23-1.17,2.69c0,2.75,2.38,3.3,3.32,3.3 c2.61,0,9.4-7.46,12.19-10.43l-0.85-0.79c-3.6,4.72-10.08,10.16-11.12,10.26c-1.57,0.15-2.03-1.34-1.97-2.32 c0.12-1.91,11.89-19.08,15.92-23.11l1.37-1.38c3.78-3.8,12.16-11.08,13.75-11.47C300.65,14.26,302.74,14.44,302.77,14.44z M263.89,48.78l-0.25,0.09c-0.4,0.15-2.18,0.44-2.46,0c-0.44-0.68,2.8-3.67,4.2-5.29c0.87-1.01,3.72-3.53,4.84-4.07 c0.67-0.32,1.49,0.05,1.77,0.19c-1.88,2.62-3.63,5.17-4.89,7.21C265.75,47.79,264.36,48.61,263.89,48.78z"/> <path style="fill:#1F388C;" d="M294.24,29.73c0.3-1.68,0.35-3.35,0.35-3.35h-2.11c0,0-0.05,1.6-0.34,3.22c-0.2,1.12-6.8,7.93-6.8,7.93 l0.81,0.88C286.15,38.41,293.93,31.48,294.24,29.73z"/> <path style="fill:#1F388C;" d="M311.21,25.35h-1.83h-6.48v1.38c0,0,5.5-0.64,5.14,0.65c-1.96,7.07-19.29,23.07-19.29,23.07h2.95 c0,0,17.36-16.47,21.55-25.1C311.21,25.35,311.21,25.35,311.21,25.35z"/> <path style="fill:#1F388C;" d="M366.51,46.16c-2.12,2.12-4.71,3.41-7.88,3.41c-0.27,0-0.76-0.05-1.03-0.32c-1.83-1.83,7.1-10.19,7.93-11.22 l-0.43-0.39l0.08-0.61l0.11-0.8c-0.18-0.02-4.47-0.55-9.77,4.74c-1.16,1.16-2.08,2.09-2.82,2.89c-1.08,1.56-5.47,4.63-7.27,5.39 c-2.26,0.96-2.8-0.52-2.87-0.88c-0.17-0.81,0.24-2.62,1.76-4.15c2.01-2.01,4.41-4.94,4.51-5.06l-1.18-1.03 c-0.06,0.06-4.75,6.17-6.83,7.68c-2.82,2.05-5.26,4.32-7.27,4.32c-1.55,0-1.88-2.58-1.9-3.5c-0.07-2.99,4.22-6.81,4.22-6.81 l0.27-0.14c2.31-1.18,8.45-4.3,17.09-12.94c0.11-0.11,10.85-10.97,9.32-13.58c-0.38-0.65-1.15-0.82-2.29-0.5 c-5.48,1.52-28.44,29.42-31.29,32.91c-2.1,2.1-3.99,4.56-7.14,4.56c-0.27,0-1.11,0.07-1.11-0.9c0-3.6,7.1-10.19,7.93-11.22 l-0.43-0.39l0.08-0.61l0.11-0.8c-0.18-0.02-4.47-0.55-9.77,4.74c-1.73,1.73-2.94,2.97-3.79,3.98c-1.43,1.9-5.63,4.32-8.4,4.96 c-0.67,0.16-0.94-0.07-1.03-0.14c-0.4-0.33-0.42-1.17-0.42-1.32c0.04-0.9,2.76-5.61,5.25-8.95h6l1.57-1.66h-6.28 c2.76-3.32,8.71-9.3,8.77-9.35l-2.19-0.03c-0.23,0.23-5.7,5.71-8.25,8.95c-0.1,0.13-0.21,0.27-0.33,0.43h-1.93l-1.57,1.66h2.28 c-1.95,2.72-4.57,6.73-4.64,8.22c-0.03,0.6,0.16,1.91,0.98,2.6c0.33,0.28,0.86,0.56,1.61,0.56c0.24,0,0.5-0.03,0.78-0.09 c1.81-0.42,4.29-1.86,6.12-2.93c-0.19,0.97,0.12,1.84,0.96,2.68c0.19,0.19,0.56,0.42,1.08,0.39c0.92-0.05,2.36-1.06,3.98-2.51 c-0.1,0.54-0.08,1.03,0.09,1.43c0.24,0.59,0.87,1.03,2.49,1.03c3.74,0,6.05-1.92,8.32-4.19c0.02,1.86,1.22,4.19,3.42,4.19 c2.17,0,5.6-2.65,7.45-4c0.1-0.07,0.21-0.15,0.32-0.24c-0.18,0.65-0.16,1.76-0.16,1.76c0,1.24,0.8,1.91,1.25,2.21 c0.8,0.54,1.73,0.12,3.22-0.49c1.31-0.55,3.22-1.83,4.59-2.73c-0.41,1.16-0.36,2.28,0.61,3.25c0.19,0.19,0.78,0.32,1.29,0.29 c0.92-0.05,2.36-1.06,3.98-2.51c-0.1,0.54-0.08,1.03,0.09,1.43c0.24,0.59,0.87,1.29,2.49,1.29c3.77,0,6.08-2.21,8.37-4.49 L366.51,46.16z M360.67,14.19c0.22-0.06,0.44-0.19,0.48-0.1c0.39,0.98-5.96,8.47-9.04,11.55c-5.81,5.81-12.46,11.06-15.52,12.9 C345,28.75,357.64,15.03,360.67,14.19z M314.93,50.16c-0.75-0.39-0.48-1.8,0.1-2.8c0.71-1.22,2.48-3.03,4.73-5.28 c2.79-2.79,5.24-3.78,6.77-4.13C325.11,39.43,316.09,50.76,314.93,50.16z M351.67,50.16c-0.51-0.5-0.35-1.8,0.23-2.8 c0.71-1.22,2.48-3.03,4.73-5.28c2.79-2.79,5.24-3.78,6.77-4.13C361.98,39.43,352.68,51.14,351.67,50.16z"/> <path style="fill:#1F388C;" d="M352.04,31.77l0.87,1.31c0.14-0.1,1.42-0.97,1.82-2.17l-1.49-0.5C353.04,30.99,352.3,31.59,352.04,31.77z"/> </svg>';</script>
 <script>window.OPEN0 = {giallo:true, verde:false, grigio:false, sito:true, f_err:true, f_ver:true, f_sp:false, f_ok:false};
@@ -169,7 +254,7 @@ function VIEW_INC() {
   const c = conta();
   const tot = D.fuori.length;
   const dub = D.dubbi.map(rowD).join('');
-  return '<div class="wrap"><h1>Incassi da <em>registrare</em></h1><p class="sub">PayPal e bonifici del 23 novembre</p>' +
+  return '<div class="wrap"><h1>Incassi da <em>registrare</em></h1><p class="sub">' + E(window.SUB || '') + '</p>' +
     '<div class="lights">' + light('verde', D.pronte.length, 'a posto', eur(sumPronte()), 'verde') +
     light('giallo', c.aperti, 'da decidere', c.aperti ? 'rispondi a un tocco' : 'tutto deciso', 'giallo') +
     light('grigio', tot, 'fuori', 'non si registrano', 'grigio') +
@@ -178,7 +263,7 @@ function VIEW_INC() {
     band('verde', D.pronte.length, 'A posto', eur(sumPronte()) + ' lordo', D.pronte.map(rowP).join('')) +
     band('grigio', tot, 'Fuori', 'società a fattura unica · bolletta · prelievo', D.fuori.map(rowF).join('')) +
     band('sito', D.attivare.length, 'Da attivare sul sito', 'bonifico arrivato', D.attivare.map(rowS).join('')) +
-    '<p class="foot">Il file PayPal torna: 17 movimenti, tutti in lista. Un altro bonifico di € 1.220,00 non è legato a ordini e resta fuori.</p></div>';
+    '<p class="foot">' + E(window.FOOT || '') + '</p></div>';
 }
 
 function side(x, vuoto, kind) {
@@ -216,86 +301,7 @@ function VIEW_FM() {
 }
 </script>
 <script>/* Dati inventati: gli stessi in tutte e tre le versioni */
-const D = {
-  pronte: [
-    {nome:'Mario Rossi', src:'PayPal', ord:1001, voce:'sostenitore', iva:'4%', lordo:3.5, comm:0.47},
-    {nome:'Giulia Bianchi', src:'PayPal', ord:1002, voce:'abbonato', iva:'4%', lordo:1.5, comm:0.40},
-    {nome:'Luca Verdi', src:'PayPal', ord:1003, voce:'fedelissimo', iva:'4%', lordo:100, comm:3.75},
-    {nome:'Elena Conti', src:'PayPal', ord:1010, voce:'sostenitore', iva:'4%', lordo:3.5, comm:0.47},
-    {nome:'Davide Marino', src:'PayPal', ord:1012, voce:'abbonato', iva:'4%', lordo:1.5, comm:0.40},
-    {nome:'Stefano Leone', src:'PayPal', ord:1014, voce:'sostenitore', iva:'4%', lordo:3.5, comm:0.47},
-    {nome:'Alberto Ferrari', src:'Bonifico', ord:1020, voce:'fedelissimo', iva:'4%', lordo:100, comm:0}
-  ],
-  dubbi: [
-    {id:'d4', nome:'Anna Neri', src:'PayPal', lordo:4, link:'ok', ord:{num:1004, nome:'Anna Neri', nota:'articolo «Mercoledì 4 febbraio 2009»'},
-      motivo:'Non si capisce l’IVA', dom:'Giornale storico o foto?',
-      a:{t:'Giornale storico (IVA 4%)', reg:true}, b:{t:'Foto (IVA 22%)', reg:true}},
-    {id:'d5', nome:'Paolo Gialli', src:'PayPal', lordo:1, link:'ok', ord:{num:1005, nome:'Paolo Gialli', nota:'fotografia'},
-      motivo:'IVA da confermare', dom:'La fotografia ha IVA 22%?',
-      a:{t:'Sì, IVA 22%', reg:true}, b:{t:'No, IVA 4%', reg:true}},
-    {id:'d7', nome:'Marta Esposito', src:'PayPal', lordo:3.5, link:'forse', ord:{num:1006, nome:'Franco Russo', nota:'ordine del 22/11'},
-      motivo:'Stesso importo, nome diverso', dom:'Paga l’ordine di Franco Russo?',
-      a:{t:'Sì, abbina', reg:true, abbina:true}, b:{t:'No, lascia fuori', reg:false}},
-    {id:'d9', nome:'Beta Consulting Srl', src:'PayPal', lordo:3.5, link:'ok', ord:{num:1008, nome:'Beta Consulting Srl', nota:'società senza fattura unica'},
-      motivo:'È una società', dom:'Corrispettivo o fattura?',
-      a:{t:'Corrispettivo', reg:true}, b:{t:'Fattura', reg:false}},
-    {id:'d10', nome:'Carla Fontana', src:'PayPal', lordo:-3.5, link:'no', ord:null, vuoto:'Nessun ordine',
-      motivo:'Rimborso completato', dom:'Storno il corrispettivo?',
-      a:{t:'Sì, storna', reg:true}, b:{t:'No, lascia', reg:false}},
-    {id:'d11', nome:'Sara Galli', src:'PayPal', lordo:1.5, link:'no', ord:null, vuoto:'Nessun ordine',
-      motivo:'In sospeso su PayPal', dom:'Aspetto che PayPal lo completi?',
-      a:{t:'Sì, aspetto', reg:false}, b:{t:'Registra lo stesso', reg:true}},
-    {id:'d16', nome:'Vale Greco', src:'PayPal', lordo:3.5, link:'forse', ord:{num:1015, nome:'Valentina Greco', nota:'stesso numero d’ordine'},
-      motivo:'Nome diverso nell’ordine', dom:'Vale Greco è Valentina Greco?',
-      a:{t:'Sì, è lei', reg:true, abbina:true}, b:{t:'No, lascia fuori', reg:false}},
-    {id:'d17', nome:'John Smith', src:'PayPal', lordo:5, usd:true, link:'no', ord:null, vuoto:'Nessun ordine',
-      motivo:'Pagamento in dollari', dom:'Lo registri tu a mano?',
-      a:{t:'Sì, a mano', reg:false}, b:{t:'No, lascia', reg:false}},
-    {id:'d18', nome:'Silvia Lombardi', src:'Bonifico', lordo:3.5, link:'forse', ord:{num:1022, nome:'Marco Lombardi', nota:'ordine in attesa'},
-      motivo:'Chi paga è diverso', dom:'Silvia paga l’ordine di Marco?',
-      a:{t:'Sì, abbina', reg:true, abbina:true}, b:{t:'No, lascia fuori', reg:false}},
-    {id:'d19', nome:'Giovanni Moretti', src:'Bonifico', lordo:42, link:'forse', ord:{num:1021, nome:'Giovanni Moretti', nota:'sostenitore, listino € 3,50'},
-      motivo:'Importo diverso dal listino', dom:'Registro € 42,00 invece di € 3,50?',
-      a:{t:'Sì, € 42,00', reg:true}, b:{t:'No, aspetta', reg:false}}
-  ],
-  fuori: [
-    {nome:'Edizioni Alfa Srl', src:'PayPal', lordo:3.5, ord:1007, perche:'Ha la fattura unica: va sulla fattura'},
-    {nome:'DLVR Srl', src:'PayPal', lordo:-29.9, perche:'È una bolletta pagata, non un incasso'},
-    {nome:'Secolo d’Italia', src:'PayPal', lordo:-500, perche:'È un prelievo sul conto, non un incasso'}
-  ],
-  attivare: [
-    {ord:1021, nome:'Giovanni Moretti', lordo:42},
-    {ord:1020, nome:'Alberto Ferrari', lordo:100}
-  ],
-  fm: {
-    ordini:'€ 737,50', corr:'€ 729,00', nOrdini:44,
-    errori: [
-      {id:'e1', tipo:'Corrispettivo senza ordine', frase:'Nessun ordine con questo importo. Registrato due volte?',
-        sx:null, vuotoSx:'Nessun ordine', dx:{t:'Corrispettivo del 15/11', s:'sostenitore · € 3,50'}},
-      {id:'e2', tipo:'Ordine senza corrispettivo', frase:'Manca in Fatture in Cloud.',
-        sx:{t:'Ordine 3001', s:'Pino Mancato · 10/11 · € 3,50'}, dx:null, vuotoDx:'Nessun corrispettivo'},
-      {id:'e3', tipo:'Tipo diverso', frase:'L’ordine è «abbonato», il corrispettivo «sostenitore».',
-        sx:{t:'Ordine 3002', s:'Lia Scambio · 12/11 · abbonato · € 1,50'}, dx:{t:'Corrispettivo del 12/11', s:'sostenitore · € 1,50'}, storto:true}
-    ],
-    verifica: {id:'v1', sx:{t:'Ordine 3003', s:'Teo Bonifico · 14/11 · bonifico · € 3,50'}, dx:null, vuotoDx:'Nessun corrispettivo',
-      motivo:'Pagato con bonifico', dom:'Anche i bonifici vanno nei corrispettivi?',
-      a:{t:'Sì, vanno', reg:false}, b:{t:'No, non vanno', reg:false}},
-    spiegate: [
-      {sx:null, vuotoSx:'Ordine 0999, mese prima', dx:{t:'Corrispettivo del 01/11', s:'sostenitore · € 3,50'}, perche:'È l’incasso dell’ordine 0999 del mese prima'},
-      {sx:{t:'Ordine 3004', s:'Ufficio Alfa · 15/11 · € 3,50'}, dx:null, vuotoDx:'Sulla fattura', perche:'Edizioni Alfa Srl ha la fattura unica'},
-      {sx:{t:'Ordine 1007', s:'Ufficio Stampa · 23/11 · € 3,50'}, dx:null, vuotoDx:'Sulla fattura', perche:'Edizioni Alfa Srl ha la fattura unica'}
-    ],
-    voci: [
-      ['abbonato',16,'€ 24,00',14,'€ 21,00'],
-      ['sostenitore',20,'€ 108,50',19,'€ 103,00'],
-      ['fedelissimo',6,'€ 600,00',6,'€ 600,00'],
-      ['foto',1,'€ 1,00',1,'€ 1,00'],
-      ['giornale storico',0,'€ 0,00',1,'€ 4,00'],
-      ['copie da € 1',1,'€ 4,00',0,'€ 0,00']
-    ],
-    giorno:'Ada Tardi, ordine 3005 del 30/11: il corrispettivo è del 01/12.'
-  }
-};
+let D = {pronte:[], dubbi:[], fuori:[], attivare:[], fm:{errori:[], spiegate:[], voci:[], verifica:{id:'v1'}, ordini:'', corr:'', nOrdini:0, giorno:''}};
 
 /* ---------- utilità ---------- */
 const E = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -340,14 +346,14 @@ const comm = p => p.comm ? 'commissione ' + eur(p.comm) + ' · netto ' + eur(p.l
 /* barra unica di approvazione */
 function bar() {
   const c = conta();
-  if (S.done) return '<div class="bar done"><div class="bi"><span class="ok-i">' + svg('check') + '</span><p class="bd"><b>Fatto.</b> ' + c.n + ' voci registrate in Fatture in Cloud.</p></div></div>';
+  if (S.done) return '<div class="bar done"><div class="bi"><span class="ok-i">' + svg('check') + '</span><p class="bd"><b>Fatto.</b> ' + c.n + ' corrispettivi inviati a Fatture in Cloud.</p><p class="bo" style="margin:4px 0 0">Prova: il collegamento a Fatture in Cloud si accende alla partenza.</p></div></div>';
   return '<div class="bar"><div class="bi"><div class="bl"><div class="bsum"><b>' + eur(c.tot) + '</b><span>lordo per Fatture in Cloud</span></div>' +
     (c.aperti ? '<p class="bo">' + c.aperti + (c.aperti === 1 ? ' dubbio resta fuori' : ' dubbi restano fuori') + '</p>' : '') +
     '</div><button class="btn pri" data-act="approva">Approva e registra ' + c.n + '</button></div></div>';
 }
 
 function head() {
-  return '<div class="prova">Prova · dati inventati</div><header class="top"><div class="top-in"><div class="brand">' + window.LOGO + '<span class="prod">Più Otto</span></div>' +
+  return '<div class="prova">Prova · i file restano sul tuo computer</div><header class="top"><div class="top-in"><div class="brand">' + window.LOGO + '<span class="prod">Più Otto</span></div>' +
     '<nav class="tabs"><button class="tab' + (S.tab === 'inc' ? ' on' : '') + '" data-act="tab" data-v="inc">Incassi</button>' +
     '<button class="tab' + (S.tab === 'fm' ? ' on' : '') + '" data-act="tab" data-v="fm">Fine mese' + fmBadge() + '</button></nav></div></header>';
 }
@@ -375,7 +381,7 @@ document.addEventListener('click', ev => {
   render();
   if (act !== 'tab') window.scrollTo(0, y);
 });
-document.addEventListener('DOMContentLoaded', render);
+
 </script>
 <script>/* A capo tipografico: niente parole sole a fine riga o dopo il punto.
    Lega con uno spazio che non va a capo, prima che la pagina si veda:
