@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lo schema del sito di K-Solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carta:#FAF8F5; --inchiostro:#1A1A2E; --petrol:#0E5E5A; --petrol-chiaro:#4AADA9; --soft:#E3EFEE;
+  --grigio:#6B6A72; --blocco:#ECE9E4; --blocco2:#F4F2EE; --linea:#D2CEC7;
+  --ombra:0 1px 2px rgba(26,26,46,.05),0 8px 24px rgba(26,26,46,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--carta);color:var(--inchiostro);font-family:'DM Sans',system-ui,sans-serif;font-size:1.0625rem;line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.pt{color:var(--petrol)}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+.wrap.largo{max-width:84rem}
+
+/* testata e intro */
+.testata{padding:1.25rem 0 0}
+.testata .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.testata img{width:6.5rem;height:auto;display:block}
+.testata span{color:var(--grigio);font-size:.95rem}
+.intro{padding:1.5rem 0 1.5rem}
+.intro h1{font-size:clamp(2.1rem,4.4vw,3.1rem)}
+.intro p{margin-top:.8rem;max-width:66rem;font-size:1.1rem;color:#3d3d52}
+
+/* ---------- MAPPA DEI PERCORSI ---------- */
+.mappa{display:grid;grid-template-columns:13rem 2.6rem minmax(0,1fr) 2.6rem 15.5rem;grid-template-rows:1fr 1fr;row-gap:1rem;align-items:stretch}
+.home{grid-column:1;grid-row:1/3;background:#fff;border-radius:.9rem;box-shadow:var(--ombra);padding:1rem .9rem;display:flex;flex-direction:column;justify-content:center;gap:.9rem;text-align:center}
+.home small{color:var(--grigio);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.home h2{font-size:1.45rem}
+.ingr{display:grid;gap:.5rem}
+.ingr span{border-radius:.5rem;padding:.55rem .5rem;font-weight:700;font-size:.9rem;line-height:1.2}
+.r1{--c:var(--petrol);--cc:#fff}
+.r2{--c:var(--petrol-chiaro);--cc:var(--inchiostro)}
+.ingr .i1{background:var(--petrol);color:#fff}
+.ingr .i2{background:var(--petrol-chiaro);color:var(--inchiostro)}
+
+.barra{font-size:.74rem;color:var(--grigio);border-bottom:1px solid var(--linea);padding-bottom:.55rem;line-height:1.45}
+.barra b{color:var(--inchiostro);font-size:.82rem}
+.ingr em{display:block;font-style:normal;font-weight:400;font-size:.76rem;margin-top:.1rem}
+.menu-anche{font-size:.82rem;color:#fff;background:rgba(255,255,255,.14);border-radius:.4rem;padding:.35rem .6rem;line-height:1.3}
+.thumb{display:block;width:100%;height:4.6rem;object-fit:cover;object-position:50% 62%;border-radius:.3rem;margin-top:.4rem}
+.fork,.join{position:relative;grid-row:1/3}
+.fork{grid-column:2}
+.join{grid-column:4}
+.fork i,.join i{position:absolute;display:block}
+.fork .s{left:0;width:50%;top:calc(50% - 1px);height:2px;background:var(--inchiostro)}
+.fork .v1,.join .v1{left:calc(50% - 1px);width:2px;top:25%;height:25%;background:var(--petrol)}
+.fork .v2,.join .v2{left:calc(50% - 1px);width:2px;top:50%;height:25%;background:var(--petrol-chiaro)}
+.fork .h1,.fork .h2{left:calc(50% - 1px);right:7px;height:2px}
+.fork .h1{top:calc(25% - 1px);background:var(--petrol);color:var(--petrol)}
+.fork .h2{top:calc(75% - 1px);background:var(--petrol-chiaro);color:var(--petrol-chiaro)}
+.fork .h1::after,.fork .h2::after{content:"";position:absolute;left:100%;top:-4px;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.join .h1,.join .h2{left:0;right:calc(50% - 1px);height:2px}
+.join .h1{top:calc(25% - 1px);background:var(--petrol)}
+.join .h2{top:calc(75% - 1px);background:var(--petrol-chiaro)}
+.join .s{left:calc(50% - 1px);right:7px;top:calc(50% - 1px);height:2px;background:var(--inchiostro);color:var(--inchiostro)}
+.join .s::after{content:"";position:absolute;left:100%;top:-4px;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
+
+.ramo{background:#fff;border-radius:.9rem;box-shadow:var(--ombra);padding:.85rem .9rem;display:flex;flex-direction:column;gap:.65rem;min-width:0}
+.r1{grid-column:3;grid-row:1}
+.r2{grid-column:3;grid-row:2}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.chip{background:var(--c);color:var(--cc);border-radius:.4rem;padding:.25rem .7rem;font-weight:700;font-size:.92rem}
+.rh small{color:var(--grigio);font-size:.8rem}
+.steps{display:flex;gap:.3rem;align-items:stretch;flex:1}
+.st{flex:1;min-width:0;background:var(--blocco2);border-top:3px solid var(--c);border-radius:.4rem;padding:.55rem .65rem;font-size:.82rem;line-height:1.3;color:var(--grigio)}
+.st b{display:block;color:var(--inchiostro);font-size:.9rem;margin-bottom:.2rem}
+.st .sc{display:grid;gap:.3rem;margin-top:.1rem}
+.st .sc span{background:#fff;border-radius:.3rem;padding:.2rem .5rem;color:var(--inchiostro);font-weight:700;font-size:.82rem}
+.st ul{list-style:none;display:grid;gap:.25rem;margin-top:.1rem}
+.st li{background:#fff;border-radius:.3rem;padding:.2rem .5rem;color:var(--inchiostro);font-weight:700;font-size:.8rem;line-height:1.25}
+.ar{flex:none;align-self:center;width:1.2rem;text-align:center;color:var(--c);font-weight:700;font-size:1.25rem;line-height:1}
+.note{display:block;margin-top:.3rem;font-size:.76rem;color:var(--grigio);font-style:italic}
+
+.comune{grid-column:5;grid-row:1/3;background:var(--inchiostro);color:#fff;border-radius:.9rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem;justify-content:center}
+.comune>small{color:rgba(255,255,255,.65);font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ci{border-top:1px solid rgba(255,255,255,.18);padding-top:.6rem;font-size:.8rem;line-height:1.35;color:rgba(255,255,255,.78)}
+.ci b{display:block;color:#fff;font-size:.92rem;margin-bottom:.15rem}
+.ci.btn2{border-top:0;padding-top:0}
+.ci.btn2 span{display:block;background:#fff;color:var(--inchiostro);border-radius:.5rem;padding:.6rem .8rem;font-weight:700;font-size:.92rem;text-align:center}
+
+/* ---------- sezioni sotto ---------- */
+section.blocco{padding:3rem 0 1rem}
+.blocco h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.blocco .sotto{margin-top:.6rem;color:var(--grigio);max-width:38rem}
+
+/* ---------- home in miniatura ---------- */
+.stage{margin-top:1.8rem;display:flex;gap:2.5rem;align-items:flex-start;justify-content:center}
+.vista{flex:none}
+.vista figcaption{margin-top:.7rem;font-weight:700;font-size:.95rem}
+.vista.pcv{width:40rem}
+.vista.telv{width:13rem}
+.cont{container-type:inline-size}
+.frame{background:#fff;border:1px solid var(--linea);border-radius:.8rem;overflow:hidden;box-shadow:var(--ombra)}
+.frame.tel{border:5px solid #2A2A3E;border-radius:1.6rem}
+.pc{font-size:2.2727cqw;line-height:1.25;color:var(--inchiostro)}
+.tl{font-size:5cqw;line-height:1.25;color:var(--inchiostro)}
+.nav{display:flex;align-items:center;gap:1em;padding:.8em 1.2em;border-bottom:1px solid var(--linea)}
+.lg{display:flex;align-items:center;gap:.5em;font-weight:700;font-size:.9em;white-space:nowrap}
+.lg i{width:1.4em;height:1.4em;border-radius:50%;border:.14em solid var(--grigio);display:block}
+.menu{margin-left:auto;display:flex;gap:1em;font-size:.62em;color:var(--grigio);white-space:nowrap}
+.tasto{background:#3A3A4E;color:#fff;border-radius:.5em;padding:.5em .9em;font-weight:700;font-size:.62em;white-space:nowrap}
+.burger{margin-left:auto;width:1.4em;height:1em;border-top:.16em solid var(--grigio);border-bottom:.16em solid var(--grigio);position:relative}
+.burger::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:.16em solid var(--grigio);transform:translateY(-50%)}
+.titolo{display:grid;place-items:center;text-align:center;padding:2.4em 1em;background:var(--blocco2)}
+.titolo h4{font-size:2.2em;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:1em;padding:1.1em}
+.box{background:var(--blocco);border-radius:.6em;padding:1em;display:flex;flex-direction:column;gap:.5em;min-height:17em}
+.box b{font-size:1.15em}
+.titolo{padding:3em 1em}
+.tl .box{min-height:10em}
+.box b{font-size:1em}
+.box .mezzo{flex:1;display:grid;place-items:center;text-align:center;gap:.4em;align-content:center}
+.play{width:2.8em;height:2.8em;border-radius:50%;background:#B9B6B0;display:grid;place-items:center;margin:0 auto}
+.play::before{content:"";border-left:.9em solid #fff;border-top:.6em solid transparent;border-bottom:.6em solid transparent;margin-left:.2em}
+.box small{font-size:.62em;color:var(--grigio)}
+.foto{background:
+  linear-gradient(to top right,transparent calc(50% - 1px),var(--linea) calc(50% - 1px),var(--linea) calc(50% + 1px),transparent calc(50% + 1px)),
+  linear-gradient(to bottom right,transparent calc(50% - 1px),var(--linea) calc(50% - 1px),var(--linea) calc(50% + 1px),transparent calc(50% + 1px)),
+  #F4F2EE;border:1px solid var(--linea);border-radius:.4em}
+.box .foto{flex:1;display:grid;place-items:end start;padding:.4em .5em;min-height:5em}
+.box .foto small{background:#F4F2EE;padding:.1em .4em;border-radius:.3em}
+.fascia{padding:1em 1.1em;border-top:1px solid var(--linea)}
+.vant{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;text-align:center}
+.vant div{background:var(--blocco);border-radius:.5em;padding:.7em .6em;font-weight:700;font-size:.74em;line-height:1.3}
+.cons{display:flex;align-items:center;gap:1em}
+.cons .tondo{flex:none;width:3.2em;height:3.2em;border-radius:50%}
+.cons p{font-weight:700;font-size:.95em;flex:1}
+.cons .ph{flex:none;width:6em;text-align:center}
+.cons .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%;border-radius:.4em;display:block}
+.cons .ph small{display:block;margin-top:.3em;font-size:.5em;color:var(--grigio);line-height:1.3}
+.fine{text-align:center;padding:1.1em}
+.fine .tasto{display:inline-block;font-size:.8em;padding:.6em 1.4em}
+
+.tl .nav{padding:.7em .8em}
+.tl .lg{font-size:.8em}
+.tl .titolo{padding:1.6em .8em}
+.tl .titolo h4{font-size:1.4em}
+.tl .due{grid-template-columns:1fr;padding:.8em;gap:.6em}
+.tl .box{min-height:10em;padding:.7em}
+.tl .box b{font-size:.85em}
+.tl .box small{font-size:.5em}
+.tl .play{width:2.2em;height:2.2em}
+.tl .fascia{padding:.8em}
+.tl .cons .tondo{width:2.4em;height:2.4em}
+.tl .cons p{font-size:.72em}
+.tl .cons .ph{width:4em}
+.tl .cons .ph small{display:none}
+.tl .fine .tasto{display:block;font-size:.65em;padding:.8em}
+
+/* ---------- elenco ---------- */
+.duecol{margin-top:1.6rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.duecol h3{font-size:1.1rem;margin-bottom:.8rem}
+.lista{list-style:none;display:grid;gap:.55rem}
+.lista li{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border-radius:.7rem;box-shadow:var(--ombra);padding:.75rem 1rem;font-weight:500;line-height:1.35}
+.lista li::before{content:"";flex:none;width:1.3rem;height:1.3rem;border:2px solid var(--petrol-chiaro);border-radius:.3rem;margin-top:.05rem}
+.lista.ok li::before{background:var(--petrol);border-color:var(--petrol);content:"\2713";color:#fff;font-size:.9rem;font-weight:700;line-height:1rem;text-align:center}
+.lista small{display:block;font-weight:400;color:var(--grigio);font-size:.88rem}
+
+/* ---------- ispirazioni ---------- */
+.ispi{margin-top:1.6rem;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+.isp{background:#fff;border-radius:.9rem;box-shadow:var(--ombra);padding:1rem}
+.isp h3{font-size:1.1rem;margin-top:.8rem}
+.isp p{font-size:.9rem;color:var(--grigio);margin-top:.15rem;line-height:1.35}
+.sk{height:5.5rem;border-radius:.5rem;overflow:hidden;position:relative;background:var(--blocco)}
+.sk.pd{display:grid;grid-template-columns:1fr 1fr}
+.sk.pd div{display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--grigio)}
+.sk.pd div+div{background:#DAD6CF}
+.sk.pd::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:3px solid #fff;transform:translateX(-50%)}
+.sk.pd::before{content:"\2194";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1.9rem;height:1.9rem;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1;color:var(--grigio);font-weight:700;line-height:1.9rem;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sk.riq{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:.4rem;padding:.4rem;background:transparent}
+.sk.riq div{background:var(--blocco);border-radius:.3rem}
+.sk.riq div:first-child{grid-row:span 2}
+.sk.due2{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;padding:.4rem;background:transparent}
+.sk.due2 div{background:var(--blocco);border-radius:.3rem;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.sk.due2 i{display:block;border:0;border-radius:0}
+.sk.due2 b{padding:.15rem .5rem;color:var(--grigio);font-size:.85rem}
+.sk .fill{position:absolute;inset:0;display:grid;place-items:end start;padding:.4rem .5rem;border:0;border-radius:0}
+.sk .fill small{font-size:.72rem;color:var(--grigio);background:#F4F2EE;padding:.1rem .4rem;border-radius:.3rem}
+
+footer{padding:2.5rem 0 3rem;color:var(--grigio);font-size:.92rem}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer img{width:5rem;height:auto;display:block}
+
+/* ---------- telefono e schermi stretti ---------- */
+@media (max-width:1180px){
+  .mappa{grid-template-columns:1fr;grid-template-rows:none;row-gap:0}
+  .home,.r1,.r2,.comune,.fork,.join{grid-column:1;grid-row:auto}
+  .fork,.join{height:2.6rem}
+  .fork i,.join i{display:none}
+  .fork::after,.join::after{content:"\2193";position:absolute;inset:0;display:grid;place-items:center;font-size:1.7rem;font-weight:700;color:var(--inchiostro)}
+  .r2{margin-top:1rem}
+  .steps{flex-direction:column;gap:0}
+  .ar{width:auto;padding:.2rem 0;transform:rotate(90deg);font-size:1.1rem}
+  .home h2{font-size:1.6rem}
+  .ingr{grid-template-columns:1fr 1fr}
+  .comune{gap:.8rem}
+}
+@media (max-width:900px){
+  .stage{flex-direction:column;align-items:center;gap:2rem}
+  .vista.pcv{width:100%}
+  .vista.telv{order:-1}
+  .duecol{grid-template-columns:1fr}
+  .ispi{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:1rem}
+  .wrap{padding:0 1.1rem}
+  .intro p{font-size:1.02rem}
+  .ispi{gap:.8rem}
+  .isp{padding:.8rem}
+}
+</style>
+</head>
+<body>
+
+<header class="testata">
+  <div class="wrap largo">
+    <img src="itw-logo-orizzontale-trasparente.svg" alt="Italia Top Web">
+    <span>4 dicembre 2026</span>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="wrap largo">
+    <h1>Il tuo <span class="pt">sito</span>, chiaro già da ora</h1>
+    <p>Dalla home si sceglie una delle due strade, poi si arriva a una parte comune. Foto e testi definitivi li vediamo lunedì 7 dicembre, insieme al computer.</p>
+  </div>
+</section>
+
+<!-- ===================== MAPPA DEI PERCORSI ===================== -->
+<section aria-label="Mappa dei percorsi del sito">
+  <div class="wrap largo">
+    <div class="mappa">
+
+      <div class="home">
+        <small>Home, una sola schermata</small>
+        <div class="barra"><b>K-Solution</b><br>Chi siamo · Prodotti · Servizi · Collabora con noi · Contatti</div>
+        <h2>Soluzioni per l'acqua</h2>
+        <small style="display:block;margin:6px 0 8px;font-style:italic;text-transform:none;letter-spacing:0">titolo provvisorio</small>
+        <div class="ingr">
+          <span class="i1">Ristoranti, pub e bar<em>con il video di 15 secondi</em></span>
+          <span class="i2">Casa<em>con una foto in casa</em></span>
+        </div>
+      </div>
+
+      <div class="fork"><i class="s"></i><i class="v1"></i><i class="v2"></i><i class="h1"></i><i class="h2"></i></div>
+
+      <div class="ramo r1">
+        <div class="rh"><span class="chip">Ristoranti, pub e bar</span><small>Da decidere: 5 anni di manutenzione inclusa</small></div>
+        <div class="steps">
+          <div class="st"><b>I vantaggi</b>
+            <ul>
+              <li>Niente magazzino né casse d'acqua</li>
+              <li>Meno plastica</li>
+              <li>Acqua sempre pronta</li>
+            </ul>
+          </div>
+          <span class="ar">→</span>
+          <div class="st"><b>Sopra o sotto banco</b><div class="sc"><span>Sopra banco</span><span>Sotto banco</span></div></div>
+          <span class="ar">→</span>
+          <div class="st"><b>Scheda impianto</b>Foto, misure, litri all'ora, locale indicato</div>
+          <span class="ar">→</span>
+          <div class="st"><b>Il regalo</b>Le bottiglie con il tuo logo te le regaliamo noi
+            <img class="thumb" src="bottiglie-papa-re.jpg" alt="Bottiglie con il logo della Trattoria Papa Re sul tavolo">
+            <span class="note">Esempio: Trattoria Papa Re (foto da usare solo col loro permesso)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ramo r2">
+        <div class="rh"><span class="chip">Casa</span><small>Le offerte si vedono quando sono attive</small></div>
+        <div class="steps">
+          <div class="st"><b>Foto in casa</b>Un ambiente domestico</div>
+          <span class="ar">→</span>
+          <div class="st"><b>Quattro tipi</b>
+            <ul>
+              <li>Osmosi, liscia</li>
+              <li>Liscia e frizzante, anche fredda</li>
+              <li>Liscia e frizzante, anche fredda e calda</li>
+              <li>Acqua idrogenata, liscia</li>
+            </ul>
+          </div>
+          <span class="ar">→</span>
+          <div class="st"><b>Scheda modello</b>Foto, misure, installazione, trattamento, prestazioni<span class="note">Elite: acqua calda in evidenza, con video</span></div>
+        </div>
+      </div>
+
+      <div class="join"><i class="h1"></i><i class="h2"></i><i class="v1"></i><i class="v2"></i><i class="s"></i></div>
+
+      <div class="comune">
+        <small>Poi, per tutti</small>
+        <div class="menu-anche">Si arriva qui anche dal menu in alto</div>
+        <div class="ci"><b>Il tuo consulente ti segue in ogni fase</b></div>
+        <div class="ci"><b>Rete e collaborazioni</b>«Apri o rinnovi il tuo locale?» Partner: acqua, panificazione, gestionali, POS, utenze, arredamento.</div>
+        <div class="ci"><b>Chi siamo</b>Una giovane azienda che crede nelle connessioni.</div>
+        <div class="ci"><b>Collabora con noi</b>Per progettisti e arredatori.</div>
+        <div class="ci btn2"><span>Chiedi informazioni</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOME IN MINIATURA ===================== -->
+<section class="blocco">
+  <div class="wrap largo">
+    <h2>La home che <span class="pt">vedranno</span> i tuoi clienti</h2>
+    <p class="sotto">Una schermata sola: titolo e due ingressi grandi.</p>
+
+    <div class="stage">
+      <figure class="vista pcv">
+        <div class="cont">
+          <div class="frame pc">
+            <div class="nav">
+              <div class="lg"><i></i>K-Solution</div>
+              <div class="menu"><span>Chi siamo</span><span>Prodotti</span><span>Servizi</span><span>Collabora con noi</span><span>Contatti</span></div>
+              <div class="tasto">Chiedi informazioni</div>
+            </div>
+            <div class="titolo"><h4>Soluzioni per l'acqua</h4><small style="display:block;margin-top:.6em;font-style:italic;opacity:.7">titolo provvisorio</small></div>
+            <div class="due">
+              <div class="box">
+                <b>Ristoranti, pub e bar</b>
+                <div class="mezzo"><div class="play"></div><small>Video di 15 secondi, con le scritte</small></div>
+              </div>
+              <div class="box">
+                <b>Casa</b>
+                <div class="foto"><small>Foto in casa</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Sul computer</figcaption>
+      </figure>
+
+      <figure class="vista telv">
+        <div class="cont">
+          <div class="frame tel tl">
+            <div class="nav"><div class="lg"><i></i>K-Solution</div><div class="burger"></div></div>
+            <div class="titolo"><h4>Soluzioni per l'acqua</h4><small style="display:block;margin-top:.6em;font-style:italic;opacity:.7">titolo provvisorio</small></div>
+            <div class="due">
+              <div class="box"><b>Ristoranti, pub e bar</b><div class="mezzo"><div class="play"></div></div></div>
+              <div class="box"><b>Casa</b><div class="foto"><small>Foto in casa</small></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Sul telefono</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COSA MI SERVE ===================== -->
+<section class="blocco">
+  <div class="wrap largo">
+    <h2>Cosa mi serve da te per <span class="pt">partire</span></h2>
+    <div class="duecol">
+      <div>
+        <h3>Ancora da mandare</h3>
+        <ul class="lista">
+          <li><span>Il file del logo in buona qualità<small>il file originale di chi l'ha disegnato (PNG o SVG)</small></span></li>
+          <li><span>Le foto degli impianti installati</span></li>
+          <li><span>L'elenco o le schede dei prodotti</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Già ricevuto</h3>
+        <ul class="lista ok">
+          <li><span>Il testo del «Chi siamo»</span></li>
+          <li><span>La foto delle bottiglie di Papa Re<small>da usare solo col loro permesso</small></span></li>
+          <li><span>Il logo<small>in una foto dal telefono</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap largo">
+    <span>Italia Top Web · schema per K-Solution</span>
+    <img src="itw-logo-orizzontale-trasparente.svg" alt="Italia Top Web">
+  </div>
+</footer>
+
+<script>
+/* A capo ITW (07/11/2026, palestra giro 4: la home rifatta aveva 7 a capo sbagliati per larghezza).
+   Lega con uno spazio che non va a capo, prima che la pagina si veda:
+   1. ogni parola breve alla parola dopo («un gestionale», «il sistema», «dall'impasto»);
+   2. le prime tre parole dopo una virgola, due punti o punto e virgola («, perché dovrebbe scegliere»);
+   3. le ultime due parole di ogni frase («stessa decisione.»);
+   4. le ultime due parole di ogni paragrafo, titolo e voce di elenco (mai una parola sola in fondo).
+   5. le prime due parole di ogni frase («ripetitivo. Tu ti occupi»: mai una parola sola dopo il punto, Luca 12/10/2026).
+   Sono le stesse regole che controlla itw-quality-gate/controlla-a-capo.py: dopo, quel controllo deve dare ✓.
+   Uso: incollato in fondo alla pagina, prima della chiusura del body, oppure come file a parte con un tag script che punta ad a-capo.js.
+   In questo file mai i tag di chiusura di body e script, nemmeno nei commenti: incollato nella pagina, il primo chiude lo
+   script a metà e il secondo fa inserire il codice del controllo nel punto sbagliato (07/11/2026, due errori veri). */
+(function () {
+  var BREVI = ('il lo la i gli le un una uno di a da in con su per tra fra e ed o ma che non se al allo alla ai agli alle ' +
+    'del dello della dei degli delle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla ' +
+    'sui sugli sulle col coi come anche più ogni ' +
+    // in più del controllo: i pronomi brevi stanno col verbo («ti / occupi» no, «ti occupi» sì)
+    'mi ti si ci vi ne li').split(' ');
+  var NB = ' ';
+  var SEL = 'h1,h2,h3,h4,p,li,dd,blockquote,figcaption,.lead';
+  function pulita(w) { return w.toLowerCase().replace(/[«»"“”()]/g, ''); }
+  function breve(w) { var p = pulita(w); return BREVI.indexOf(p) > -1 || /['’]$/.test(p); }
+  function fineFrase(w) { return /[.!?…][»"”)]*$/.test(w); }
+  function virgola(w) { return /[,:;][»"”)]*$/.test(w); }
+
+  function sistema(t, ultimo) {
+    // a capo e rientri del sorgente valgono come uno spazio (fuori da pre e code): così «un⏎gestionale» si lega lo stesso
+    var ws = t.replace(/[ \t\n\r\f]+/g, ' ').split(' '), n = ws.length, lega = [];
+    for (var i = 0; i < n - 1; i++) {
+      if (!ws[i]) continue;
+      if (breve(ws[i])) lega[i] = true;                                         // 1
+      if (virgola(ws[i])) {                                                     // 2
+        for (var j = i + 1, k = 0; j < n - 1 && k < 2; j++, k++) {
+          if (!ws[j] || !ws[j + 1] || virgola(ws[j]) || fineFrase(ws[j])) break;
+          lega[j] = true;
+        }
+      }
+      if (ws[i + 1] && fineFrase(ws[i + 1]) && !fineFrase(ws[i])) lega[i] = true; // 3
+      if (fineFrase(ws[i]) && ws[i + 1] && ws[i + 2]) lega[i + 1] = true;            // 5: mai una parola sola dopo il punto
+    }
+    if (ultimo) {                                                               // 4
+      var u = n - 1;
+      while (u > 0 && !ws[u]) u--;
+      if (u > 0 && ws[u - 1]) lega[u - 1] = true;
+    }
+    var out = ws[0];
+    for (var x = 1; x < n; x++) out += (lega[x - 1] ? NB : ' ') + ws[x];
+    return out;
+  }
+
+  function blocco(el) {
+    if (el.querySelector(SEL)) return; // solo i blocchi più interni, come il controllo
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodi = [], nd;
+    while ((nd = w.nextNode())) {
+      if (nd.parentElement && nd.parentElement.closest('script,style,code,pre,textarea')) continue;
+      nodi.push(nd);
+    }
+    var ult = -1;
+    for (var i = 0; i < nodi.length; i++) if (/\S/.test(nodi[i].nodeValue)) ult = i;
+    for (var j = 0; j < nodi.length; j++) {
+      var v = nodi[j].nodeValue, nuovo = sistema(v, j === ult);
+      if (nuovo !== v) nodi[j].nodeValue = nuovo;
+    }
+  }
+
+  function tutto() { document.querySelectorAll(SEL).forEach(blocco); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tutto); else tutto();
+})();
+
+</script>
+</body>
+</html>
