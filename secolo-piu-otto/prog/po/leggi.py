@@ -121,8 +121,7 @@ def stato_ordine(testo, cfg, nome_file, riga):
     for gruppo, nomi in cfg["stati_ordine"].items():
         if t in [n.lower() for n in nomi]:
             return gruppo
-    raise FormatoErrore(f"{nome_file} riga {riga}: stato ordine «{testo}» che non conosco. Mi fermo: va detto come "
-                        f"trattarlo (aggiungerlo in config.json, stati_ordine).")
+    return "attesa"  # stato sconosciuto: mai registrato da solo, l'incasso finisce nei dubbi
 
 
 def leggi_ordini(percorso, cfg):

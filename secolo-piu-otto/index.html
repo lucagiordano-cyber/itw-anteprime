@@ -165,7 +165,7 @@ h1,h2,h3,.q,.bt,.ft,.st,.prod{text-wrap:balance}
     await py.loadPackage(['micropip', 'sqlite3']);
     await py.runPythonAsync("import micropip\nawait micropip.install('openpyxl')");
     py.FS.mkdirTree('/prog/po');
-    for (const p of PROG) { const t = await (await fetch('prog/' + p)).text(); py.FS.writeFile('/prog/' + p, t); }
+    for (const p of PROG) { const t = await (await fetch('prog/' + p + '?v=' + Date.now(), {cache: 'no-store'})).text(); py.FS.writeFile('/prog/' + p, t); }
   }
   vai.onclick = async () => {
     vai.disabled = true; st.className = '';
