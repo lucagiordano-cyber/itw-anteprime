@@ -15,7 +15,7 @@ ALIAS_PAYPAL = {
     "data": ["Data", "Date"],
     "ora": ["Ora", "Time"],
     "nome": ["Nome", "Name"],
-    "tipo": ["Tipo", "Type"],
+    "tipo": ["Tipo", "Type", "Descrizione", "Description"],
     "stato": ["Stato", "Status"],
     "valuta": ["Valuta", "Currency"],
     "lordo": ["Lordo", "Gross"],
@@ -28,7 +28,7 @@ ALIAS_PAYPAL = {
     "oggetto": ["Titolo oggetto", "Item Title"],
     "impatto": ["Impatto sul saldo", "Balance Impact"],
 }
-OBBL_PAYPAL = ["data", "nome", "tipo", "stato", "lordo", "tariffa", "netto", "codice"]
+OBBL_PAYPAL = ["data", "nome", "tipo", "lordo", "tariffa", "netto", "codice"]
 
 # ---------- Ordini del gestionale del sito (formato da fissare nella call di avvio) ----------
 ALIAS_ORDINI = {
@@ -108,7 +108,7 @@ def leggi_paypal(percorso, cfg):
         visti.add(codice)
         out.append({
             "codice": codice, "data": d, "ora": _testo(r, m, "ora"), "nome": _testo(r, m, "nome"),
-            "tipo": _testo(r, m, "tipo"), "stato": _testo(r, m, "stato"), "valuta": _testo(r, m, "valuta") or "EUR",
+            "tipo": _testo(r, m, "tipo"), "stato": _testo(r, m, "stato") if "stato" in m else "completata", "valuta": _testo(r, m, "valuta") or "EUR",
             "lordo": lordo, "tariffa": tariffa, "netto": netto, "email": _testo(r, m, "email").lower(),
             "codice_rif": _testo(r, m, "codice_rif"), "numero_fattura": _testo(r, m, "numero_fattura"),
             "oggetto": _testo(r, m, "oggetto"), "impatto": _testo(r, m, "impatto"), "riga": r["_riga"],
