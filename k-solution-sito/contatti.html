@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it" class="mare">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Richiedi una consulenza sull'acqua a Roma | K-Solution</title>
+<meta name="description" content="Lascia nome e telefono: un consulente ti richiama e ti aiuta a scegliere l'impianto per il locale o per la casa.">
+<meta name="theme-color" content="#042A30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23042A30'/%3E%3Cpath d='M16 3V14M16 14L6 29M16 14L26 29' fill='none' stroke='%23FFD27F' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Superficie · Archivo variabile locale (OFL 1.1) · Video di Claudia, K-Solution. -->
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="interna contatti">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="fondale" id="hero"><canvas id="mare" aria-hidden="true" hidden></canvas></div>
+<header class="testata">
+    <a class="logo" href="index.html" aria-label="K-Solution, home">K-Solution</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+      <svg class="b" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 9h22M3 19h22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <svg class="x" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 5l18 18M23 5L5 23" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Menu principale">
+      <a href="chi-siamo.html">Chi siamo</a>
+      <details class="prodotti">
+        <summary>Prodotti</summary>
+        <div>
+          <a href="ristoranti.html">Ristoranti, pub e bar</a>
+          <a href="casa.html">Casa</a>
+        </div>
+      </details>
+      <a href="servizi.html">Servizi</a>
+      <a href="collabora.html">Collabora con noi</a>
+      <a href="contatti.html" aria-current="page">Contatti</a>
+    </nav></header>
+<main id="contenuto">
+<div class="contatto"><div class="introduzione"><h1>Lascia il numero, ti <span class="ac">richiamiamo</span></h1>
+<div><p>Un consulente ti ascolta e ti aiuta a scegliere.</p></div></div>
+<form id="richiesta" method="post">
+<div class="recapiti">
+<div class="campo"><label for="nome">Nome</label>
+<input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="err339" required>
+<p class="errore" id="err339" hidden>Scrivi il nome.</p></div>
+<div class="campo"><label for="telefono">Telefono</label>
+<input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="err340 err341" required>
+<p class="errore" id="err340" hidden>Serve un numero per richiamarti.</p><p class="errore" id="err341" hidden>Controlla il numero: sembra incompleto.</p></div>
+<div class="campo"><label for="email">Email (facoltativa)</label>
+<input id="email" name="email" type="email" autocomplete="email" aria-describedby="err342">
+<p class="errore" id="err342" hidden>Controlla l'email: manca qualcosa.</p></div>
+</div>
+<fieldset class="per"><legend>Cosa riguarda la richiesta?</legend><div>
+<label><input name="per" type="radio" value="locale" aria-describedby="err343" required><span>Il mio locale</span></label>
+<label><input name="per" type="radio" value="casa" aria-describedby="err343" required><span>Casa mia</span></label>
+<label><input name="per" type="radio" value="collaborazione" aria-describedby="err343" required><span>Una collaborazione</span></label></div><p class="errore" id="err343" hidden>Scegli: locale, casa o collaborazione.</p></fieldset>
+<fieldset class="acqua"><legend>Che acqua vorresti? (facoltativo, anche più di una)</legend><div>
+<label><input name="acqua" type="checkbox" value="Liscia"><span>Liscia</span></label>
+<label><input name="acqua" type="checkbox" value="Frizzante leggera"><span>Frizzante leggera</span></label>
+<label><input name="acqua" type="checkbox" value="Frizzante decisa"><span>Frizzante decisa</span></label>
+<label><input name="acqua" type="checkbox" value="Calda"><span>Calda</span></label>
+<label><input name="acqua" type="checkbox" value="Idrogenata"><span>Idrogenata</span></label>
+<label><input name="acqua" type="checkbox" value="Non lo so ancora"><span>Non lo so ancora</span></label></div></fieldset>
+<div class="campo"><label for="domanda">Cosa ti serve? Un impianto, un servizio per il locale o una domanda (facoltativo)</label>
+<textarea name="domanda" id="domanda" rows="2" placeholder="Per esempio: sopra banco, 40 litri l'ora"></textarea></div>
+<div><label class="consenso"><input type="checkbox" name="privacy" required aria-describedby="err344">
+<span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a></span></label><p class="errore" id="err344" hidden>Per inviare, spunta la casella della privacy.</p></div>
+<div><p class="errore" id="err345" hidden>La richiesta non è partita. I dati sono ancora qui: riprova tra poco.</p>
+<button class="azione" type="submit" disabled>Invia la richiesta</button></div>
+</form>
+<section class="conferma" tabindex="-1" hidden><h2>Richiesta <span class="ac">inviata</span></h2>
+<p>Un consulente ti richiama al numero che hai lasciato.</p><a class="rimando" href="index.html">Torna alla home</a></section></div>
+</main>
+<footer>
+  <div><a class="logo" href="index.html">K-Solution</a><p>Impianti per l'acqua da bere, per locali e case.</p></div>
+  <nav aria-label="Piè di pagina"><a class="voce" href="ristoranti.html">Ristoranti, pub e bar</a>
+<a class="voce" href="casa.html">Casa</a>
+<a class="voce" href="servizi.html">Servizi</a>
+<a class="voce" href="chi-siamo.html">Chi siamo</a>
+<a class="voce" href="collabora.html">Collabora con noi</a>
+<a class="voce" href="contatti.html">Contatti</a></nav>
+  <a class="rimando" href="contatti.html">Richiedi una consulenza</a>
+  <div class="dati"><p>Ksolution S.r.l.s. · Sede legale: via delle Giunchiglie 41, 00172&nbsp;Roma · P.IVA 17929781007</p><div><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></div></div>
+</footer>
+<script src="a-capo.js"></script>
+<script src="mare.js"></script>
+</body>
+</html>

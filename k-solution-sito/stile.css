@@ -1,0 +1,705 @@
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/archivo-latin-wdth-normal.woff2") format("woff2")}
+
+:root{
+  --fondo:#07363C;
+  --testo:#F4FBF6;
+  --secondario:#DDF2EC;
+  --sole:#FFD27F;
+  --m:clamp(20px,3.34vw,48px);
+  --curva:cubic-bezier(.2,.7,.2,1);
+  --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--fondo);color:var(--testo);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.35;font-weight:500;font-stretch:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sole);outline-offset:4px}
+.salta{position:absolute;left:12px;top:-60px;z-index:50;background:var(--testo);color:var(--fondo);padding:10px 16px;font-weight:700;text-decoration:none}
+.salta:focus{top:12px}
+
+.hero{
+  position:relative;isolation:isolate;height:100vh;height:100svh;display:flex;flex-direction:column;
+  overflow:hidden;overflow:clip;
+  background:radial-gradient(75% 85% at 90% 0%,#1C8E8A 0%,rgba(28,142,138,0) 75%),
+             linear-gradient(180deg,#0C5F64 0%,#084349 55%,#042A30 100%);
+}
+/* Il mare statico è la base, anche senza JavaScript. Luce attenuata sotto la testata. */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,30,34,.43) 0%,rgba(0,30,34,.35) 80px,rgba(0,30,34,.27) 32%,transparent 75%)}
+#mare{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mare[hidden]{display:none}
+.filtri{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+
+/* ---------- testata ---------- */
+.testata{position:relative;z-index:30;flex:none;display:flex;align-items:center;justify-content:space-between;height:clamp(56px,8.9vh,80px);padding:0 var(--m)}
+.logo{position:relative;z-index:25;text-decoration:none;color:var(--testo);font-weight:800;font-stretch:125%;font-size:22px;letter-spacing:-.01em;line-height:1}
+.menu{display:flex;gap:40px}
+.menu a{display:block;padding:10px 0;text-decoration:none;font-size:16px;font-weight:500;line-height:1.2}
+.menu a:hover,.menu a:focus-visible{text-decoration:underline;text-decoration-color:var(--sole);text-decoration-thickness:3px;text-underline-offset:7px}
+.menu-btn{display:none;position:relative;z-index:25;width:48px;height:48px;margin-right:-12px;padding:0;border:0;background:none;color:var(--testo);cursor:pointer;place-items:center}
+.menu-btn svg{width:28px;height:28px}
+.menu-btn .x{display:none}
+.menu-btn[aria-expanded="true"] .b{display:none}
+.menu-btn[aria-expanded="true"] .x{display:block}
+
+/* ---------- corpo ---------- */
+main{position:relative;z-index:3;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 var(--m) clamp(40px,6.2vh,56px)}
+.tit{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.4vh,14px);padding-top:clamp(2px,1.6vh,16px)}
+.sotto{font-size:clamp(16px,1.35vw,22px);font-weight:500;line-height:1.3;color:var(--secondario)}
+h1{font-weight:800;font-stretch:112%;font-size:clamp(38px,min(calc((100vw - 2*var(--m))/16),8.6vh),150px);line-height:.95;letter-spacing:-.02em;white-space:nowrap;color:var(--testo)}
+h1 .r{display:block;clip-path:inset(-.12em -.1em -.22em -.1em)}
+h1 .r>span{display:inline-block}
+h1 .ac{color:var(--sole)}
+.bivio{flex:none;height:clamp(24px,4.5vh,48px);margin-top:6px}
+.bivio svg{display:none}
+
+.ingressi{flex:1 1 0;min-height:96px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ing{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;text-decoration:none;color:var(--testo)}
+.foto{position:relative;display:block;flex:1;min-height:0;overflow:hidden;background:var(--fondo)}
+.foto .ottica{position:absolute;inset:0;display:block}
+.foto img,.foto video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.foto .casa{object-position:50% 40%}
+.foto .claudia{object-position:50% 40%;transform:scale(1.06);transform-origin:50% 100%}
+.nome{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:20px;padding:16px 20px;background:var(--fondo);font-weight:700;font-size:clamp(22px,2.08vw,40px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.nome svg{flex:none;width:36px;height:14px;color:var(--sole);transition:transform .3s var(--curva)}
+.ing:focus-visible .nome svg{transform:translateX(6px)}
+@media (hover:hover){.ing:hover .nome svg{transform:translateX(6px)}}
+.foto img,.foto video{transition:transform 1.1s var(--curva)}
+.ing:is(:active,:focus-visible) .foto .casa{transform:scale(1.05)}.ing:is(:active,:focus-visible) .foto .claudia{transform:scale(1.11)}
+@media (hover:hover){.ing:hover .foto .casa{transform:scale(1.05)}.ing:hover .foto .claudia{transform:scale(1.11)}}
+@keyframes targa{from{opacity:0}}
+html:not(.fermo) .nome{animation:targa .5s ease-out .75s backwards}
+
+/* ---------- fascia partner ---------- */
+.fascia{flex:none;display:grid;grid-template-columns:4fr 8fr;gap:24px;align-items:center;margin-top:clamp(18px,3.4vh,34px);text-decoration:none;color:var(--testo)}
+.q{font-size:20px;line-height:1.28;font-weight:500;letter-spacing:-.005em}
+.q span{display:block}
+.q .qq{color:var(--secondario)}
+.q .nw{display:inline;white-space:nowrap}
+.q .fr{display:inline-block;width:36px;height:14px;margin-left:12px;vertical-align:-1px;color:var(--sole);transition:transform .3s var(--curva)}
+.fascia:focus-visible .q .fr{transform:translateX(6px)}
+@media (hover:hover){.fascia:hover .q .fr{transform:translateX(6px)}}
+.linea{display:flex;align-items:center;gap:24px}
+.nodi{flex:1;display:flex;justify-content:space-between;align-items:center}
+.nodi li{font-size:20px;line-height:1.2;font-weight:600;letter-spacing:-.005em}
+.fascia:hover .q .a,.fascia:focus-visible .q .a{text-decoration:underline;text-decoration-color:var(--sole);text-decoration-thickness:3px;text-underline-offset:5px}
+
+@media (min-width:821px){
+  .nome{background:#F6FCF8;color:#06292D;--sole:#00736F}
+  .ing:is(:hover,:focus-visible) .nome{background:#FFD27F;--sole:#064B4E}
+}
+@media (max-width:820px) and (max-height:420px){
+  .menu.aperto{overflow-y:auto;justify-content:flex-start;background:var(--fondo)}
+}
+@media (min-width:1920px){.q{font-size:22px}.nodi li{font-size:24px}}
+/* ---------- computer stretti ---------- */
+@media (min-width:821px) and (max-width:1100px){
+  .fascia{grid-template-columns:1fr;gap:14px}
+  .q span{display:inline}
+  .nome{font-size:22px}
+}
+@media (min-width:821px) and (max-height:760px){
+  .q{font-size:18px}
+  .nodi li{font-size:18px}
+  .nome{padding:12px 16px;gap:16px}
+}
+
+/* Nelle finestre molto basse si scorre per mantenere intere le foto. */
+@media (min-width:821px) and (max-height:500px){
+  .hero{height:auto;min-height:100vh;min-height:100svh}
+  main{flex:1 0 auto;min-height:auto;padding-bottom:14px}
+  .ingressi{flex:none}
+  .foto{flex:none;height:clamp(170px,calc(100vh - 206px),calc((100vw - 2*var(--m) - 24px)*.28125));height:clamp(170px,calc(100svh - 206px),calc((100vw - 2*var(--m) - 24px)*.28125))}
+  .foto .casa{object-position:50% 38%}
+  /* ritaglio alto: restano testa (y 46 su 720) e bottiglia (y 625) */
+  .foto .claudia{object-position:50% 25%;transform:none;transform-origin:50% 40%}
+}
+
+/* ---------- telefono e finestre strette ---------- */
+br.st{display:none}
+@media (max-width:820px){
+  :root{--m:20px}
+  .menu-btn{display:grid}
+  .menu{display:none;position:fixed;inset:0;z-index:20;flex-direction:column;justify-content:center;gap:4px;padding:84px var(--m) 40px;background:var(--fondo)}
+  .menu.aperto{display:flex}
+  .menu a{font-size:clamp(26px,8.4vw,38px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;padding:8px 0}
+  .tit{flex-direction:column;align-items:flex-start;gap:6px;padding-top:2px}
+  h1{font-size:clamp(32px,min(calc((100vw - 2*var(--m))/8.2),5.2vh),48px);font-size:clamp(32px,min(calc((100vw - 2*var(--m))/8.2),5.2svh),48px);line-height:.98;white-space:normal}
+  h1 .r>span{white-space:normal}
+  h1 .r{display:block}
+  .sotto{text-wrap:balance}
+  /* la pagina può scorrere in basso: le foto restano intere invece di schiacciarsi in un solo schermo */
+  .hero{height:auto;min-height:100vh;min-height:100svh}
+  main{flex:1 0 auto;min-height:auto}
+  .testata{height:clamp(52px,7.8vh,80px)}
+  .bivio{height:8px;margin-top:0}
+  .ingressi{flex:none;grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
+  .foto{flex:none;height:clamp(calc((100vw - 40px)*.48),calc((100vh - 400px)/2),calc((100vw - 40px)*.5625));height:clamp(calc((100vw - 40px)*.48),calc((100svh - 400px)/2),calc((100vw - 40px)*.5625))}
+  .foto .casa{object-position:50% 38%}
+  /* ritaglio alto: restano testa (y 46 su 720) e bottiglia (y 625) */
+  .foto .claudia{object-position:50% 25%;transform:none;transform-origin:50% 40%}
+  .nome{position:static;order:2;display:block;padding:4px 0 0;background:none;font-size:18px;line-height:1.2;white-space:nowrap;opacity:1}
+  .nome span{display:inline}
+  .nome svg{display:inline-block;width:22px;height:10px;margin-left:8px;vertical-align:.02em}
+  .fascia{grid-template-columns:1fr;gap:10px;margin-top:clamp(12px,2.2vh,22px)}
+  .q{font-size:16px;line-height:1.25}
+  .linea{gap:12px}
+  .nodi{flex-wrap:wrap;gap:4px 14px}
+  .nodi li{font-size:16px;font-weight:600;font-stretch:88%;letter-spacing:-.01em}
+  .q .fr{width:22px;height:10px;margin-left:8px}
+  main{padding-bottom:14px}
+  html:has(.menu.aperto){overflow:hidden}
+}
+/* titolo su quattro righe intere: mai «gestire» da solo a capo */
+@media (max-width:599px){br.st{display:inline}}
+@media (min-width:600px) and (max-width:820px){
+  h1{font-size:clamp(34px,calc((100vw - 2*var(--m))/14.8),54px)}
+}
+/* sotto i 360 px le cinque voci non stanno in riga: 3 e 2, mai una da sola */
+@media (max-width:359px){.nodi{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}}
+/* affiancate solo dove ci stanno intere: finestra stretta ma più larga che alta */
+@media (min-width:560px) and (max-width:820px) and (min-aspect-ratio:1/1){
+  .ingressi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .foto{height:auto;aspect-ratio:16/9}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .foto video,#mare{display:none}
+  .foto{-webkit-mask-image:none!important;mask-image:none!important}
+}
+@media (max-width:820px){
+  .menu{overflow-y:auto;justify-content:safe center}
+  .menu a{min-height:44px}
+  .tit,.tit>*{max-width:100%;min-width:0}
+}
+@media (max-width:359px){h1{font-size:clamp(31px,5.2svh,calc((100vw - 40px)/8.2))}}
+@media (min-width:821px){
+  .menu a{display:flex;min-height:44px;align-items:center}
+}
+.logo{display:flex;min-height:44px;align-items:center}
+html.fermo *{transition:none!important}
+
+/* Navigazione comune. Anche il sottomenu funziona senza script. */
+[hidden]{display:none!important}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.prodotti{position:relative}
+.prodotti summary{display:flex;align-items:center;min-height:44px;line-height:1.2}
+.prodotti summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-4px 0 0 9px}
+.prodotti[open] summary::after{transform:rotate(225deg);margin-top:5px}
+.prodotti summary:hover,.prodotti[open] summary,.menu [aria-current]{color:var(--sole)}
+.prodotti div{position:absolute;top:100%;left:-20px;background:#042a30;padding:8px 20px;white-space:nowrap}
+@media(max-width:820px){
+  .prodotti summary{font-weight:800;font-stretch:112%;font-size:clamp(26px,8.4vw,38px);letter-spacing:-.02em;line-height:1.1;padding:8px 0}
+  .prodotti summary::after{width:12px;height:12px;border-width:0 2px 2px 0;margin-left:16px}
+  .prodotti div{position:static;background:none;padding:0 0 0 16px;white-space:normal}
+  .prodotti a{font-size:20px;font-weight:600;display:flex;align-items:center}
+  .testata:not(.pronta){height:auto;flex-wrap:wrap}
+  .testata:not(.pronta) .menu-btn{display:none}
+  .testata:not(.pronta) .menu{position:static;display:flex;flex-flow:row wrap;background:none;gap:0 18px;padding:0 0 16px;justify-content:start}
+  .testata:not(.pronta) .menu :is(a,summary){font-size:16px;font-weight:600;display:flex;align-items:center}
+}
+
+/* Un solo fondale, indipendente dall'altezza del documento. */
+.interna{
+  --testata:clamp(56px,8.9vh,80px);
+  --riga:1px solid rgb(221 242 236 / .32);
+  --pausa:clamp(68px,9vw,160px);
+  --spazio:clamp(24px,4.6vw,84px);
+  --corpo:clamp(18px,1.5vw,25px);
+  --max:1680px;
+  isolation:isolate;
+}
+.fondale{position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 91% 0%,#106465,transparent 65%),linear-gradient(#07474c,#042a30 75%,#021d23)}
+.interna main,.interna footer{max-width:var(--max);margin:auto;padding:0 var(--m);display:block;overflow-wrap:anywhere}
+.interna main{font-size:var(--corpo);line-height:1.45}
+.interna :is(h1,h2,h3){margin:0;line-height:1.01;font-stretch:116%;font-weight:800;letter-spacing:-.028em;text-wrap:balance;white-space:normal}
+.interna h1{font-size:clamp(42px,min(5.1vw,9.5svh),96px)}
+.interna h2{font-size:clamp(34px,4.6vw,80px);max-width:21ch}
+.interna h3{font-size:clamp(27px,3.2vw,56px)}
+.interna p{max-width:52ch;color:var(--secondario);text-wrap:pretty}
+.interna :is(h1,h2,h3)+p,.introduzione>div{margin-top:clamp(16px,1.7vw,32px)}
+.interna .ac,.elenco details[open] summary{color:var(--sole)}
+.interna img,.film video{display:block;width:100%;height:auto;object-fit:cover}
+.interna :is(section,article,fieldset,figure,ol){padding:0;margin:0;border:0;min-width:0}
+.interna main>section:not(.apertura){padding-block:var(--pausa)}
+.interna main>section:not(.apertura)+section:not(.chiusura){border-top:var(--riga)}
+.interna :is(input,textarea,button){border-radius:0;font:inherit;color:inherit;accent-color:var(--sole)}
+.interna .azione,.rimando{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:48px;line-height:1.2;font-size:clamp(16px,1.22vw,20px);font-weight:700;text-decoration:none;transition:background .22s,color .22s}
+.interna .azione{background:var(--sole);color:#042a30;padding:17px 22px;cursor:pointer;border:none;gap:clamp(20px,3vw,48px)}
+.interna .azione:disabled{cursor:default}
+.interna :is(p,h2)+:is(.azione,.rimando),.rimandi{margin-top:clamp(22px,2.4vw,40px)}
+.rimando::after,.azione::after{content:"";display:inline-block;width:28px;flex:none;height:14px;background:currentColor;clip-path:polygon(0 42%,83% 42%,66% 11%,73% 0,100% 50%,73% 100%,66% 89%,83% 58%,0 58%);transition:transform .26s var(--curva)}
+.rimando::after{color:var(--sole)}
+.rimandi{display:flex;justify-content:center;flex-wrap:wrap;gap:0 36px}
+@media(hover:hover){
+  .interna .azione:hover{background:#fff5da}
+  :is(.azione,.rimando):hover::after{transform:translateX(5px)}
+  .rimando:hover,.elenco summary:hover,footer a:hover{color:var(--sole)}
+}
+.coppia,.apertura,.modello,.passi,.contatto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:var(--spazio)}
+.interna main :is(div,img,section,fieldset,ol,li,label){min-width:0}
+.interna .apertura{min-height:calc(100vh - var(--testata));min-height:calc(100svh - var(--testata));padding-block:clamp(24px,4svh,64px) clamp(36px,8svh,110px)}
+.introduzione p{max-width:39ch}
+@keyframes emersione{from{transform:translateY(16px)}}
+.introduzione,.emerge,.elenco details[open] div{animation:emersione .48s var(--curva)}
+.interna .chiusura{text-align:center;min-height:76svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.chiusura h2{max-width:19ch;font-size:clamp(36px,6.1vw,102px)}
+.chi-siamo .chiusura p{max-width:54ch}
+.chiusura>.rimando{margin-top:16px}
+
+/* Ristoranti. Il film resta largo, con il banco e la bottiglia in campo. */
+.ristoranti .apertura{grid-template-columns:40% 1fr;gap:3vw}
+.ristoranti h1{font-size:clamp(38px,min(4.65vw,9svh),82px)}
+.film{width:100%;position:relative;overflow:hidden;aspect-ratio:1.44;max-height:74svh;min-width:0}
+.film .claudia{position:absolute;inset:0;width:100%;height:100%;object-position:55% 25%}
+@media(prefers-reduced-motion:reduce){.film video{display:none}}
+.vantaggi ul{font-size:clamp(20px,2vw,34px);line-height:1.25}
+.vantaggi li{padding:1em 0;border-bottom:var(--riga);text-wrap:pretty}
+.vantaggi li:first-child{border-top:var(--riga)}
+.scelta-banco{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:32px var(--spazio)}
+#posto{align-self:end}
+.interna .banchi{display:grid;align-self:start}
+.anteprima-banco{grid-area:1/2/3/3}
+.anteprima-banco img{max-height:73svh;object-fit:contain;background:#042a30;animation:emersione .32s var(--curva)}
+.banchi label+label{border-top:none}
+.banchi label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px 20px;cursor:pointer;padding:24px 0;border-block:var(--riga);transition:color .25s}
+.banchi input{appearance:none;display:grid;place-items:center;margin:0;width:clamp(24px,2.2vw,38px);aspect-ratio:1;border:2px solid currentColor;border-radius:50%}
+.banchi input:checked::before{content:"";background:var(--sole);width:60%;height:60%;border-radius:50%}
+.banchi span{font-size:clamp(24px,3.15vw,56px);font-stretch:116%;font-weight:750;line-height:1}
+.banchi small{grid-column:2;font-size:clamp(16px,1.32vw,22px);color:var(--secondario);max-width:42ch}
+.banchi label:has(:checked){color:var(--sole);border-color:currentColor}
+.banchi label:hover span{color:var(--sole)}
+.catalogo:has([value="sopra"]:checked) .sotto-banco,
+.catalogo:has([value="sotto"]:checked) .sopra{display:none}
+.capacita{margin:var(--pausa) 0 var(--spazio);display:flex;align-items:end;gap:var(--spazio)}
+.capacita p{max-width:30ch}
+.modelli>div{animation:emersione .35s var(--curva)}
+.interna .modello{grid-template-columns:minmax(0,4fr) minmax(0,6fr);padding-block:clamp(32px,4vw,68px);border-top:var(--riga)}
+.modello img{max-height:72svh;object-fit:contain;background:#042a30}
+.modello h3:has(strong){font-size:clamp(18px,1.7vw,28px);font-stretch:108%;font-weight:600}
+.modello strong{display:block;font-weight:820;color:var(--sole);line-height:.96;letter-spacing:-.055em;margin-block:.08em;font-size:min(14vw,244px);font-stretch:120%}
+.modello .multiplo{font-size:min(7vw,122px);font-stretch:108%;white-space:nowrap}
+.misure{font-size:clamp(16px,1.18vw,20px);margin-top:24px;line-height:1.6;font-variant-numeric:tabular-nums}
+.misure p:first-child{margin-bottom:6px}
+.interna .bottiglie{grid-template-columns:4fr 6fr}
+
+/* Casa. Foto intera, poi confronto sulla stessa superficie. */
+.casa .apertura{grid-template-columns:minmax(0,1fr) 44%;gap:3.4vw}
+.casa .apertura>img{grid-area:1/1;max-height:75svh;aspect-ratio:1.14;object-position:48% 50%}
+.pesi>img{margin-top:var(--spazio)}
+.interna .cucina{grid-template-columns:4fr 5fr}
+.confronto{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;isolation:isolate}
+.confronto figure{position:relative}
+.confronto figcaption{position:absolute;top:12px;left:12px;background:#042a30;color:var(--testo);padding:6px 12px;font-size:16px;font-weight:650}
+.confronto figure+figure figcaption{left:auto;right:12px}
+.confronto svg,.maniglia{display:none}
+.confronto.attivo{display:block;aspect-ratio:780/760;--taglio:50%}
+.attivo figure,.attivo svg,.attivo input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.attivo figure:first-child{z-index:1}
+.attivo svg{display:block;z-index:2;pointer-events:none}
+.attivo input{z-index:4;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+.attivo input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.attivo input::-moz-range-thumb{width:1px;height:100%;border:0}
+.attivo:has(input:focus-visible){outline:3px solid var(--sole);outline-offset:6px}
+.attivo .maniglia{display:flex;justify-content:center;align-items:center;gap:4px;position:absolute;z-index:3;top:50%;left:clamp(24px,var(--taglio),100% - 24px);width:48px;height:48px;background:var(--testo);color:#042a30;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.maniglia::before,.maniglia::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(225deg)}
+.maniglia::after{transform:rotate(45deg)}
+.attivo:has(input:focus-visible) .maniglia{background:var(--sole)}
+.elenco{margin-top:var(--spazio);border-bottom:var(--riga)}
+.elenco details{border-top:var(--riga);position:relative}
+.elenco summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;font-size:clamp(26px,4.35vw,76px);line-height:1.08;letter-spacing:-.025em;font-stretch:116%;font-weight:750;padding:.52em 0;transition:color .25s}
+.elenco summary::after{content:"";flex:none;width:clamp(18px,2.15vw,34px);aspect-ratio:1;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+.elenco [open] summary::after{background-size:100% 2px,0 0}
+.elenco details div{padding:0 0 1.6em}
+.acque details div{margin-left:25%}
+
+/* Rete di partner. La sala occupa tutto lo spazio sotto il titolo. */
+.collabora .apertura{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4svh}
+.collabora .introduzione{display:grid;grid-template-columns:1.75fr 1fr;align-items:end;gap:4vw}
+.collabora .introduzione>div{margin:0}
+.collabora h1{font-size:clamp(38px,min(5vw,9svh),86px)}
+.collabora .apertura img{height:clamp(200px,43svh,32vw);object-position:50% 64%}
+.aree summary{font-size:clamp(32px,7.6vw,132px);padding:.32em 0;letter-spacing:-.043em}
+@media(min-width:1051px){
+  .aree summary{font-size:min(6.6vw,112px)}
+  .aree details div{position:absolute;top:50%;left:58%;right:5%;translate:0 -50%;padding:0;font-size:clamp(17px,1.35vw,22px);pointer-events:none}
+}
+.collabora main>.chiusura{padding-bottom:calc(var(--pausa)*.6)}
+.progetto h2,.locali h2{font-size:clamp(30px,3.8vw,64px)}
+
+/* Storia e servizi */
+@media(min-width:821px){
+  .chi-siamo .apertura{grid-template-columns:1.55fr 1fr;align-content:center;row-gap:4svh}
+  .chi-siamo .introduzione{display:contents}
+  .chi-siamo h1{grid-column:1/-1;max-width:22ch;font-size:min(6.6vw,10svh,110px);animation:emersione .48s var(--curva)}
+  .chi-siamo .introduzione>div{grid-area:2/2;margin-top:0}
+  .chi-siamo .apertura img{grid-area:2/1;max-height:46svh;object-position:50% 12%}
+}
+.interna .origine{align-items:start;min-height:68svh}
+.origine p{margin:0;align-self:end;font-size:clamp(21px,2.1vw,36px);line-height:1.35}
+.servizi .apertura{grid-template-columns:1fr 38%;gap:7vw;padding-inline:4vw}
+.servizi .apertura img{max-height:77svh;object-position:50% 44%}
+.interna .passi{align-items:start;padding-block:0 var(--pausa)}
+.passi>div{position:sticky;top:33svh;margin-top:24svh}
+.passi ol{list-style:none}
+.passi li{display:flex;flex-direction:column;justify-content:center;min-height:82svh;padding-block:40px}
+.passi li+li{border-top:var(--riga)}
+.passi h3{font-size:clamp(32px,4vw,70px)}
+.passi p{max-width:34ch}
+
+/* Contatti */
+.contatto{grid-template-columns:36% minmax(0,1fr);align-items:start;min-height:calc(100svh - var(--testata));padding-block:clamp(24px,5svh,70px) var(--pausa)}
+.contatto h1{font-size:clamp(36px,4.35vw,76px)}
+.contatto .introduzione{position:sticky;top:15svh;margin-top:8svh}
+#richiesta{display:grid;gap:clamp(16px,2.4svh,28px);font-size:clamp(16px,1.14vw,19px)}
+.recapiti{display:grid;grid-template-columns:1fr 1fr 1.22fr;gap:14px}
+.campo{display:flex;flex-direction:column;min-width:0}
+.campo label,legend{font-weight:650;margin-bottom:7px;line-height:1.28;padding:0}
+.campo input,.campo textarea{padding:10px 12px;width:100%;min-height:50px;border:1px solid #8bb6b4;background:rgb(2 28 33 / .58)}
+.campo textarea{resize:vertical}
+.campo textarea::placeholder{color:#c0d8d5;opacity:1}
+#richiesta fieldset>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#richiesta fieldset label,.consenso{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:48px}
+#richiesta fieldset label{border:1px solid #8bb6b4;padding:9px 12px;line-height:1.2;background:rgb(2 28 33 / .3)}
+#richiesta fieldset label:has(:checked){border-color:var(--sole);color:var(--sole);background:#042a30}
+#richiesta fieldset label:hover{border-color:var(--sole)}
+#richiesta :is([type="checkbox"],[type="radio"]){width:20px;height:20px;flex:none;margin:0}
+#richiesta .errore{color:var(--sole);font-size:16px;margin-top:6px}
+#richiesta [aria-invalid="true"]{border-color:var(--sole)}
+#richiesta #err345{margin:0 0 12px}
+#richiesta .azione{margin-top:0}
+.consenso a{text-underline-offset:4px}
+.conferma{align-self:center;outline:none}
+.interna #testo-legale{min-height:70svh;padding-block:var(--pausa);max-width:920px}
+
+.interna footer{border-top:var(--riga);padding-block:56px 32px;display:grid;grid-template-columns:1fr 1.2fr auto;gap:36px;align-items:start;color:var(--secondario)}
+footer .logo{width:fit-content}
+footer p{font-size:16px}
+footer nav{display:grid;grid-template-columns:auto auto;column-gap:18px}
+footer .voce,.dati a{display:inline-flex;min-height:44px;align-items:center;width:fit-content;text-decoration:none}
+footer .dati{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:var(--riga);padding-top:20px}
+footer .dati p{max-width:none;line-height:1.6}
+footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset:5px}
+@media(min-width:821px) and (max-width:1100px){
+  .collabora .introduzione{grid-template-columns:1.35fr 1fr}
+  .servizi .apertura{padding-inline:0}
+  .contatto{grid-template-columns:1fr 1.65fr}
+  .recapiti{grid-template-columns:1fr 1fr}
+  .recapiti .campo:last-child{grid-column:1/-1}
+  #richiesta fieldset.acqua>div{grid-template-columns:1fr 1fr}
+  .interna footer{grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+  .interna{--testata:clamp(52px,7.8vh,80px);--corpo:18px}
+  .interna main{padding-block:0}
+  .interna h1,.interna .apertura h1{font-size:clamp(32px,min(9.8vw,6.25svh),56px);line-height:1.02}
+  .interna h2,.chiusura h2{font-size:clamp(30px,8.35vw,52px)}
+  .interna .apertura{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(18px,3.5svh,36px);padding:16px 0 32px}
+  .collabora .introduzione{display:block}
+  .introduzione>div,.collabora .introduzione>div{margin-top:14px}
+  .interna .introduzione p{font-size:clamp(17px,3.7vw,21px);line-height:1.3}
+  .interna .introduzione .azione{margin-top:18px}
+  .interna.collabora .apertura h1{font-size:clamp(30px,min(9vw,5.6svh),54px)}
+  .interna .apertura>img,.film{width:100%;height:clamp(170px,39svh,64vw);aspect-ratio:auto}
+  .interna.casa .apertura>img{height:min(41svh,70vw)}
+  .interna.servizi .apertura>img{height:min(39svh,84vw);object-position:50% 49%}
+  .interna.collabora .apertura>img{height:min(29svh,62vw)}
+  .interna .film{height:auto;aspect-ratio:1.6}
+  .interna :is(.coppia,.modello,.passi,.contatto){grid-template-columns:minmax(0,1fr)}
+  .coppia h2+p,.capacita h2+p{margin:0}
+  .interna .chiusura{min-height:68svh}
+  .capacita{display:grid;gap:16px;margin-top:50px}
+  .scelta-banco{display:block}
+  .interna .banchi{gap:16px;grid-template-columns:1fr 1fr;margin:24px 0}
+  .banchi label+label{border-top:var(--riga)}
+  .anteprima-banco img{max-height:46svh}
+  .banchi label{display:flex;flex-direction:column;align-items:start;gap:10px;padding-block:16px}
+  .banchi span{font-size:clamp(21px,5vw,34px);font-stretch:104%}
+  .interna .modello{grid-template-columns:36% minmax(0,1fr)}
+  .modello .multiplo{font-size:6.7vw}
+  .acque details div{margin:0}
+  .interna .passi{gap:0;padding-top:var(--pausa)}
+  .passi>div,.contatto .introduzione{position:static;margin:0}
+  .passi li{min-height:72svh;padding-left:8vw}
+  .passi li:nth-child(even){padding-left:16vw}
+  .interna .origine{min-height:auto}
+  .contatto{padding-top:24px;gap:36px}
+  .interna footer{grid-template-columns:1fr;gap:20px;padding-block:36px 20px}
+  footer nav{grid-template-columns:1.15fr 1fr}
+  footer .rimando{justify-self:start}
+}
+@media(max-width:600px){
+  .interna .azione{width:100%;padding:16px;justify-content:space-between}
+  .interna .modello{grid-template-columns:minmax(0,1fr)}
+  .modello img{max-height:min(90vw,55svh)}
+  .modello strong{font-size:26vw}
+  .modello .multiplo{font-size:11.5vw}
+  .confronto:not(.attivo){grid-template-columns:1fr}
+  .recapiti{grid-template-columns:1fr 1fr}
+  .recapiti .campo:last-child{grid-column:1/-1}
+  #richiesta fieldset.per>div{grid-template-columns:1fr}
+  #richiesta fieldset.acqua>div{grid-template-columns:1fr 1fr}
+  #richiesta fieldset label{padding:10px 8px;gap:7px}
+}
+@media(max-width:359px){
+  .interna{--m:16px}
+  .interna .azione{gap:10px;font-size:16px}
+  .elenco summary{font-stretch:102%;font-size:24px}
+  .aree summary{font-size:30px}
+  .interna .apertura h1,.interna h1{font-size:30px}
+  .interna h2,.chiusura h2{font-size:28px}
+  #richiesta fieldset.acqua>div{grid-template-columns:1fr}
+}
+@media(min-width:1101px) and (max-height:760px){
+  .contatto{padding-block:20px 32px}
+  #richiesta{gap:14px}
+}
+@media(forced-colors:active){
+  .banchi input{appearance:auto}
+}
+
+/* ---------- giro 2 · 22/12/2026: meno vuoti, riflessi piu' quieti sotto i testi ---------- */
+.interna{--pausa:clamp(52px,6vw,104px);--spazio:clamp(24px,3.6vw,64px)}
+.interna #mare{opacity:.62}
+.interna .chiusura{min-height:0;padding-block:calc(var(--pausa)*1.25)!important}
+.interna .origine{min-height:0;align-items:end}
+.virgola{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* quattro passi in una sola schermata */
+.interna .passi{display:block;padding-block:var(--pausa)}
+.passi>div{position:static;margin:0 0 var(--spazio)}
+.passi ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,44px);counter-reset:passo}
+.passi li{display:block;min-height:0;padding:20px 0 0;border-top:3px solid var(--sole);counter-increment:passo}
+.passi li+li{border-top:3px solid var(--sole)}
+.passi li::before{content:counter(passo);display:block;font-weight:820;font-stretch:120%;font-size:clamp(56px,6.2vw,112px);line-height:1;letter-spacing:-.04em;color:var(--sole);margin-bottom:.28em}
+.passi h3{font-size:clamp(23px,1.95vw,34px)}
+.passi li p{margin-top:12px;font-size:clamp(17px,1.25vw,21px)}
+/* testi legali: si leggono, non gridano */
+.interna #testo-legale h1{font-size:clamp(36px,4.4vw,72px);margin-bottom:.6em}
+.interna #testo-legale h2{font-size:clamp(21px,1.7vw,28px);margin:1.7em 0 .5em;line-height:1.2;letter-spacing:-.01em}
+.interna #testo-legale p{font-size:18px;line-height:1.55;max-width:66ch;margin:0 0 .8em}
+@media(min-width:821px) and (max-width:1100px){
+  .passi ol{grid-template-columns:1fr 1fr;gap:44px 32px}
+}
+@media(max-width:820px){
+  .interna .apertura{min-height:0;justify-content:flex-start;padding:22px 0 8px}
+  .interna .chiusura{min-height:0}
+  .interna .passi{padding-top:var(--pausa)}
+  .passi ol{grid-template-columns:1fr;gap:0}
+  .passi li,.passi li:nth-child(even){min-height:0;padding:18px 0 22px;display:grid;grid-template-columns:64px minmax(0,1fr);border-top:var(--riga)}
+  .passi li+li{border-top:var(--riga)}
+  .passi li::before{grid-row:1/3;font-size:46px;margin:0}
+  .passi li p{margin-top:6px}
+  .coppia h2+p{margin-top:14px}
+}
+
+/* ---------- giro 3 · 22/12/2026: correzioni del direttore creativo ---------- */
+.interna .modello img,.interna .anteprima-banco img{background:none;width:auto;height:auto;max-width:100%;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(transparent,#000 12%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(transparent,#000 12%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.interna .anteprima-banco img{height:min(73svh,46vw);margin-inline:auto}
+.interna .pesi .coppia,.interna .pesi.coppia{display:block}
+.pesi h2{max-width:22ch}
+.pesi h2+p,.pesi h2+div{margin-top:clamp(14px,1.4vw,24px)}
+.interna .cucina{align-items:center}
+.servizi .apertura{padding-inline:0}
+.interna .elenco summary{font-size:clamp(26px,3.4vw,56px);min-height:0;padding-block:18px}
+@media(min-width:1101px){
+  .capacita{margin:var(--pausa) 0 calc(var(--spazio)*.6)}
+  .modelli>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,44px)}
+  .modelli>.sotto-banco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .interna .modello{display:block;padding-block:0;border-top:0}
+  .interna .modello img{height:min(44svh,30vw);margin-left:-3%}
+  .modello h3:not(:has(strong)){font-size:clamp(24px,2vw,34px)}
+  .modello strong{font-size:clamp(64px,7vw,120px)}
+  .modello .multiplo{font-size:clamp(34px,3.6vw,60px);line-height:1.6}
+  .modello h3{margin-top:4px}
+}
+.vantaggi li:last-child{border-bottom:0}
+.interna .sotto-banco .modello:last-child img{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 66%,transparent 98%);mask-image:radial-gradient(ellipse 50% 50% at 50% 52%,#000 66%,transparent 98%);-webkit-mask-composite:source-over;mask-composite:add}
+@media(max-width:820px){.interna .anteprima-banco img{height:46svh}}
+@media(max-width:600px){.interna .modello img{height:min(100vw,50svh);margin-inline:auto}}
+
+/* ---------- home: due foto, e sotto il rettangolo per chi apre un locale (Luca 22/12 16:55 e 17:02) ---------- */
+.nuovo-locale{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px 32px;margin-top:clamp(14px,2.4vh,24px);padding:clamp(14px,2.1vh,20px) 24px;background:#0E5E62;color:var(--testo);text-decoration:none;transition:background .25s,color .25s}
+.nuovo-locale .titolo{display:flex;align-items:center;gap:20px;font-weight:700;font-size:clamp(20px,1.8vw,32px);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
+.nuovo-locale svg{flex:none;width:36px;height:14px;color:var(--sole);transition:transform .3s var(--curva)}
+.nuovo-locale .rete{font-size:clamp(16px,1.35vw,22px);line-height:1.25;color:var(--secondario)}
+@media(hover:hover){.nuovo-locale:hover{background:var(--sole);color:#042A30}.nuovo-locale:hover :is(svg,.rete){color:inherit}.nuovo-locale:hover svg{transform:translateX(6px)}}
+@media(max-width:820px){.nuovo-locale{flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;padding:12px}.nuovo-locale .titolo{font-size:18px;gap:10px}.nuovo-locale svg{width:22px;height:10px}.nuovo-locale .rete{font-size:15px}}
+
+/* ---------- giro 4 · telefono: meno vuoti, meno scorrimento (Luca 22/12 16:57) ---------- */
+@media(max-width:820px){
+  .interna{--pausa:34px;--spazio:20px}
+  .interna .chiusura{padding-block:var(--pausa)!important}
+  .interna .apertura{padding:14px 0 4px;gap:18px}
+  .interna main>section:not(.apertura)+section.chiusura{border-top:var(--riga)}
+  .capacita{margin-top:34px;gap:8px}
+  .interna .banchi{margin:16px 0 20px}
+  .banchi label{padding-block:12px;gap:6px}
+  /* gli impianti si vedono subito sotto: la foto della scelta sarebbe un doppione */
+  .interna .anteprima-banco{display:none}
+  .vantaggi li{padding-block:11px!important}
+  /* foto accanto al testo, tre impianti in poco più di una schermata */
+  .interna .modello{display:grid;grid-template-columns:36% minmax(0,1fr);gap:16px;align-items:center;padding-block:14px}
+  .interna .modello img{height:auto;max-height:none;width:100%;margin:0}
+  .modello h3{font-size:17px;line-height:1.15}
+  .modello h3:not(:has(strong)){font-size:22px}
+  .modello strong{font-size:46px;line-height:1}
+  .modello .multiplo{font-size:27px;line-height:1.15}
+  .modello p{font-size:16px;line-height:1.35;margin-top:6px}
+  .modello .misure{margin-top:6px}
+  .modello .misure p{font-size:14px;margin:0}
+  .interna .elenco summary{padding-block:12px}
+  .passi li,.passi li:nth-child(even){padding:13px 0 15px}
+  .interna footer{padding-block:24px 16px;gap:12px}
+  .interna footer>.rimando{display:none}
+  footer nav{gap:0 16px}
+}
+/* home su telefono: titolo, due foto e rettangolo in una schermata, etichetta sulla foto */
+@media(max-width:559px),(max-width:820px) and (max-aspect-ratio:1/1){
+  .hero main{padding-bottom:16px}
+  .hero .ingressi{flex:1 0 auto;grid-template-rows:repeat(2,minmax(150px,1fr));gap:10px}
+  .hero .foto{flex:1;height:auto;min-height:0}
+  .hero .foto .claudia{object-position:50% 22%}
+  .hero .nome{position:absolute;display:flex;padding:9px 12px;background:#F6FCF8;color:#06292D;--sole:#00736F;font-size:17px;line-height:1.1}
+}
+
+/* ---------- forma «Morbide» in tutto il sito (Luca 22/12 17:06) ---------- */
+:root{--giro:30px;--giro-tasto:16px;--giro-campo:12px}
+.hero .foto{border-radius:var(--giro)}
+.hero .nome{left:14px;bottom:14px;border-radius:20px}
+.nuovo-locale{border-radius:22px}
+.prodotti div{border-radius:18px}
+.interna .azione{border-radius:var(--giro-tasto)}
+.interna .apertura>img,.interna .film,.interna .film video,.interna .confronto,.interna .bottiglie>img,.interna .pesi img{border-radius:var(--giro)}
+.interna :is(.film,.confronto){overflow:hidden}
+.interna .confronto figcaption{border-radius:12px}
+.interna #richiesta :is(input:not([type=radio],[type=checkbox]),textarea),.interna #richiesta fieldset label{border-radius:var(--giro-campo)}
+.interna #richiesta input[type=checkbox]{border-radius:5px}
+@media(max-width:820px){
+  :root{--giro:20px;--giro-tasto:14px}
+  .hero .nome{left:8px;bottom:8px;border-radius:13px}
+  .nuovo-locale{border-radius:18px;padding:12px 16px}
+  .prodotti div{border-radius:0}
+}
+
+/* ---------- schede impianti tutte uguali: un solo corpo per i litri (Luca 22/12 17:26) ---------- */
+.interna .modello h3{font-size:clamp(18px,1.5vw,25px);font-stretch:108%;font-weight:600;line-height:1.2;margin:0}
+.interna .modello .litri{font-size:clamp(40px,3.9vw,66px);line-height:1.05;font-stretch:112%;letter-spacing:-.04em;margin-block:.06em .1em;white-space:nowrap}
+.interna .modello p{margin-top:12px}
+.interna .modello .misure{font-size:16px;margin-top:14px}
+.interna .modello .misure p{font-size:16px;line-height:1.45;margin:0}
+@media(max-width:820px){
+  .interna .modello h3{font-size:16px}
+  .interna .modello .litri{font-size:clamp(25px,8vw,44px)}
+  .interna .modello p{margin-top:6px}
+}
+
+/* ---------- giro 5 · computer: contenuto centrato, niente testi schiacciati a sinistra (Luca 22/12 17:30) ---------- */
+@media(min-width:821px){
+  .interna{--lato:max(var(--m),calc((100vw - 1240px)/2),6vw)}
+  .interna .testata{padding-inline:var(--lato)}
+  .interna main,.interna footer{max-width:none;padding-inline:var(--lato)}
+  .interna p{max-width:60ch;text-wrap:balance}
+  .introduzione p{max-width:46ch}
+  /* aperture: testo e foto a meta', titolo su due o tre righe */
+  .interna.ristoranti .apertura,.interna.casa .apertura,.interna.servizi .apertura{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(36px,5vw,80px)}
+  .interna.casa .apertura{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .interna.ristoranti h1,.interna.casa h1,.interna.servizi h1{font-size:clamp(36px,min(4.1vw,8.6svh),64px);max-width:none}
+  .interna.ristoranti .film{aspect-ratio:1.15}
+  .interna.servizi .apertura img{max-height:62svh;aspect-ratio:1/1;width:100%}
+  .interna h2{font-size:clamp(32px,3.7vw,60px)}
+  /* titoli che stanno da soli sopra un elenco o una foto: al centro */
+  .pesi,.tipi>h2,.rete>h2,.passi>div,.capacita{text-align:center}
+  .interna :is(.pesi,.tipi,.rete,.passi) h2{margin-inline:auto;max-width:26ch}
+  .interna .pesi p{margin-inline:auto}
+  .interna .capacita{display:block}
+  .capacita h2{margin-inline:auto;max-width:none!important}
+  .interna .capacita p{margin:16px auto 0;max-width:none}
+  /* schede e passi centrati sotto la loro foto o il loro numero */
+  .interna .modello{text-align:center}
+  .interna .modello p{margin-inline:auto;max-width:32ch}
+  .interna .modello img{margin-inline:auto}
+  .passi li{text-align:center}
+  .passi li p{margin-inline:auto}
+  /* testo e foto affiancati: il testo sta al centro della sua colonna */
+  .interna .coppia{gap:clamp(40px,6vw,96px)}
+  .vantaggi h2,.origine h2,.locali h2,.progetto h2{max-width:none}
+  .interna .origine{align-items:center}
+  .interna .origine p{font-size:clamp(19px,1.6vw,25px);line-height:1.45;text-wrap:balance}
+  .interna .elenco{max-width:980px;margin-inline:auto}
+  .acque details div{margin-left:0}
+  .interna .elenco details div{position:static;translate:none;padding:0 0 22px}
+  .interna .elenco summary{font-size:clamp(24px,2.5vw,38px)}
+}
+@media(min-width:821px) and (max-width:1100px){
+  .modelli>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .modelli>.sotto-banco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .interna .modello{display:block;padding-block:0;border-top:0}
+  .interna .modello img{height:min(44svh,34vw)}
+  .interna .modello .litri{font-size:clamp(32px,3.9vw,40px)}
+}
+@media(min-width:821px){
+  /* blocchi di solo testo: una colonna al centro */
+  .interna :is(.vantaggi,.origine,.locali,.progetto).coppia{display:block;text-align:center}
+  .interna :is(.vantaggi,.origine,.locali,.progetto) h2{margin-inline:auto;max-width:24ch}
+  .interna :is(.origine,.locali,.progetto) p{margin:clamp(16px,1.6vw,26px) auto 0}
+  .interna .origine p{max-width:62ch}
+  .vantaggi ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(28px,3vw,48px)}
+  .interna .vantaggi li{border:0;border-top:3px solid var(--sole);padding:20px 8px 0!important;text-wrap:balance}
+  .interna.collabora h1{font-size:clamp(34px,min(3.7vw,8svh),58px)}
+  .interna .passi h3{font-size:clamp(20px,1.55vw,26px)}
+}
+
+/* 22/12 sera: nei titoli mai una parola spezzata; Contatti: «ti richiamiamo» intero nella colonna */
+.interna :is(h1,h2,h3){overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media(min-width:821px){.interna.contatti .contatto h1{font-size:clamp(28px,3.3vw,50px)}}
+
+/* 22/12 sera, giro del direttore creativo */
+.interna .modello .misure p{margin-inline:auto}
+@media(min-width:821px){
+  .interna.collabora .introduzione{display:block}
+  .interna.collabora h1{font-size:clamp(34px,min(4.1vw,8.6svh),64px);max-width:none}
+  .interna.collabora .introduzione>div{display:flex;align-items:center;justify-content:space-between;gap:32px;margin-top:20px}
+  .interna.collabora .introduzione>div>*{margin:0}
+  .interna.collabora .introduzione p{max-width:60ch;text-wrap:pretty}
+  .interna.collabora .introduzione .azione{flex:none}
+  .interna.collabora .apertura img{height:clamp(200px,40svh,30vw)}
+  .interna .origine p{font-size:clamp(18px,1.5vw,21.6px)}
+}
+@media(max-width:820px){
+  .interna .origine p{font-size:18px}
+  .interna.collabora .apertura h1,.interna.servizi .locali h2{font-size:clamp(23px,7.1vw,44px)}
+  .interna.chi-siamo .chiusura,.interna.chi-siamo .chiusura :is(h2,p){text-align:left;text-wrap:pretty}
+  .interna.chi-siamo .chiusura :is(h2,p){margin-inline:0}
+}
+
+/* ---------- home: riga sotto il titolo più grande e piena, si legge sul mare (Luca 23/12 17:24) ---------- */
+.hero .sotto{font-weight:600;color:var(--testo)}
+/* titolo al centro (Luca 23/12 17:32) */
+.hero .tit{align-items:center;text-align:center}
+@media(min-width:821px){
+  .hero .tit{gap:clamp(12px,2vh,22px)}
+  .hero .sotto{font-size:clamp(20px,1.8vw,32px)}
+}
+@media(max-width:820px){.hero .sotto{font-size:17px}}
+
+/* ---------- le foto di Claudia al posto delle nostre (Luca 23/12 16:47) ---------- */
+.hero .foto .casa{object-position:70% 30%}
+.interna.casa .apertura>img{object-position:60% 30%}
+.interna.chi-siamo .apertura>img{object-position:50% 22%}
+.interna .bottiglie>img{aspect-ratio:1/1.24;object-position:50% 0}
+.interna .confronto figcaption{top:auto;bottom:12px}
+.interna .pesi>img{aspect-ratio:1.1;object-position:50% 30%}
+@media(min-width:821px){
+  .interna .pesi{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(40px,6vw,96px);text-align:left}
+  .interna .pesi :is(h2,p){margin-inline:0}
+  .interna .pesi>img{margin-top:0;max-height:70svh}
+  .interna .bottiglie{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+  /* Casa: le due foto larghe uguali e alternate (direttore creativo 23/12) */
+  .interna .cucina.coppia{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .interna .cucina.coppia>.confronto{order:-1}
+  .interna .bottiglie>img{max-height:78svh}
+}
