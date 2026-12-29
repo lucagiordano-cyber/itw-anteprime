@@ -323,16 +323,21 @@ html.anim .ov circle{fill:var(--sv)}
 .hero-foot .bt .sh{display:none}
 @media(max-width:479px){.hero-foot .bt .lg{display:none}.hero-foot .bt .sh{display:inline}}
 
-.cs .t{font-weight:620;font-optical-sizing:none;font-variation-settings:"opsz" 20;letter-spacing:-.018em;line-height:1;font-size:clamp(38px,min(12vw,5.9svh),56px)}
-.cs .t .r+.r{margin-top:.02em}
+.cs .t{font-weight:620;font-optical-sizing:none;font-variation-settings:"opsz" 20;letter-spacing:-.03em;line-height:1.02;font-size:calc((100vw - 28px)/10.15)}
+.cs .t .r{white-space:nowrap}
+.cs .t .r+.r{margin-top:.05em}
 .cs .lead{font-size:clamp(19px,5.3vw,23px)}
-@media(max-width:899px){.cs .lead{margin-top:18px}}
-@media(max-width:899px) and (max-height:720px){.cs .t{font-size:clamp(32px,min(11vw,5.7svh),44px)}.cs .lead{font-size:18px;margin-top:16px}}
+@media(max-width:899px){html.anim .cs{left:14px;right:14px}.cs .lead{margin-top:18px}}
+@media(max-width:899px) and (max-height:720px){.cs .t{font-size:calc((100vw - 28px)/10.15)}.cs .lead{font-size:18px;margin-top:16px}}
 @media(max-width:340px){.cs .lead{font-size:17px}}
-@media(min-width:600px) and (max-width:899px){.cs .t{font-size:clamp(60px,min(11vw,7.4svh),92px)}.cs .lead{font-size:30px;margin-top:28px}}
+@media(min-width:600px) and (max-width:899px){.cs .t{font-size:calc((100vw - 56px)/10.15)}.cs .lead{font-size:30px;margin-top:28px}}
 @media(min-width:900px){
-  .cs .t{font-size:clamp(46px,min(12.6svh,calc((90vw - min(80svh,840px)*.661 - 36px)/7)),136px)}
-  .cs .lead{font-size:clamp(21px,min(2.4vw,4svh),40px);margin-top:clamp(20px,3.6svh,40px)}
+  
+  .cs{--h9:min(58svh,650px)}
+  .iw .w9{height:min(58svh,650px)}
+  html.anim .cs{width:calc(90vw - var(--h9)*.661 - 30px)}
+  .cs .t{letter-spacing:-.034em;font-size:clamp(34px,min(14.4svh,calc((90vw - var(--h9)*.661 - 34px)/10.02)),136px)}
+  .cs .lead{font-size:clamp(21px,min(2.15vw,4svh),38px);margin-top:clamp(20px,3.6svh,40px)}
 }
 
 @media(max-width:899px){
@@ -419,9 +424,9 @@ html.anim .ov circle{fill:var(--sv)}
     <figure class="w9" id="w9" role="img" aria-label="Quattro persone corrono, in silhouette"><img class="ph" id="ph0" src="img/nove.jpg" alt="" width="1536" height="1024"></figure>
     <div class="veil" id="veil"></div>
     <div class="cs" id="cs">
-      <div class="cp"><h2 class="t"><span class="r"><span>Si viene</span></span><span class="r"><span>per muoversi.</span></span><span class="r"><span>Si resta</span></span><span class="r"><span>per le <em class="ac">persone</em>.</span></span></h2>
+      <div class="cp"><h2 class="t"><span class="r"><span>Si viene per muoversi.</span></span><span class="r"><span>Si resta per le <em class="ac">persone</em>.</span></span></h2>
       <p class="lead">Studio&nbsp;9 nasce a&nbsp;Roma, con&nbsp;l’obiettivo di&nbsp;offrire un’esperienza di&nbsp;qualità e&nbsp;creare armonia tra&nbsp;tutti.</p></div>
-      <div class="cp"><h2 class="t"><span class="r"><span>La lezione</span></span><span class="r"><span>finisce.</span></span><span class="r"><span>Il <em class="ac">weekend</em> no.</span></span></h2>
+      <div class="cp"><h2 class="t"><span class="r"><span>La lezione finisce.</span></span><span class="r"><span>Il <em class="ac">weekend</em> no.</span></span></h2>
       <p class="lead">Attorno a&nbsp;ogni evento c’è il&nbsp;tempo per&nbsp;fermarsi, conoscersi e&nbsp;restare ancora un&nbsp;po’.</p></div>
     </div>
     <div class="q4" id="q4"><h2><span class="r"><span>Quattro modi</span></span><span class="r"><span>di <em class="ac">muoverti</em>.</span></span></h2><p>Per&nbsp;chi comincia da&nbsp;zero <br>e&nbsp;per&nbsp;chi pratica da&nbsp;anni.</p></div>
@@ -609,7 +614,7 @@ function storia(){
     sec.style.marginTop=heroOv?(-hero.offsetHeight)+"px":"";sec.style.height=((PEND+1)*100)+"svh";
     var r=sec.getBoundingClientRect();top0=r.top+scrollY;
     var H9;
-    if(W>=900){H9=Math.min(.8*H,840);k=H9/174;tx0=W-W*.05-115*k;ty0=hh+(H-hh-H9)/2}
+    if(W>=900){H9=Math.min(.58*H,650);k=H9/174;tx0=W-W*.05-115*k;ty0=hh+(H-hh-H9)/2}
     else{
       /* telefono e tablet: il 9 è grande quanto lo spazio sopra il testo dell'ultima schermata, non lo tocca mai (23/12) */
       var tab=W>=600,pt=ps.querySelector("h2"),pg=ps.querySelector(".go"),alto=pg.offsetTop+pg.offsetHeight-pt.offsetTop;
