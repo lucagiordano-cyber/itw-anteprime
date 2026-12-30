@@ -25,7 +25,7 @@ document.addEventListener('keydown',e=>{
 matchMedia('(max-width:820px)').addEventListener('change',()=>mobileMenu(false));
 btn.closest('header').classList.add('pronta');
 
-// Il pulsante rimane disabilitato finché non è registrata la gestione dell'invio.
+
 function contacts(form){
   const button=form.querySelector('button'), label=button.textContent;
   const fields=form.elements, confirmation=one('.conferma');
@@ -34,8 +34,6 @@ function contacts(form){
   const checks={
     nome:value=>value?0:339,
     telefono:value=>!value?340:/^\+?[\d ()./-]+$/.test(value)&&/^\d{6,15}$/.test(value.replace(/\D/g,''))?0:341,
-    email:value=>!value||(!fields.email.validity.typeMismatch&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value))?0:342,
-    per:value=>value?0:343,
     privacy:()=>fields.privacy.checked?0:344
   };
   function validate(key){
@@ -91,7 +89,7 @@ function contacts(form){
 }
 if(one('#richiesta'))contacts(one('#richiesta'));
 
-// La linea e il ritaglio condividono la stessa curva. Il cursore è un range nativo.
+
 function comparison(box){
   const range=box.querySelector('input'),before=box.querySelector('figure');
   const line=box.querySelector('polyline');
@@ -168,8 +166,8 @@ if(internal&&!reduce.matches&&!still&&'IntersectionObserver' in window){
   for(const el of document.querySelectorAll('main>section:not(.apertura,.passi),.passi li'))entryObserver.observe(el);
 }
 
-// Stesso tratto della clip, con fotogramma deterministico anche durante l'ingresso.
-const video=document.querySelector('video'), start=.5, stop=2.15, delay=2.2;
+
+const video=document.querySelector('video.claudia'), start=.5, stop=2.15, delay=2.2;
 let played=false, resumeVideo=false;
 if(video){
   function cue(){video.currentTime=still?Math.min(stop,start+Math.max(0,time-delay)):start}
@@ -188,7 +186,7 @@ if(video){
   if(!still){
     setTimeout(()=>{if(!played)play()},delay*1000);
     for(const name of ['mouseenter','touchstart','focus']){
-      // Una volta sola: ripartire a ogni passaggio faceva saltare viso e occhi (Luca 23/12 17:20).
+
       video.closest('.ing,.film').addEventListener(name,()=>{if(!played)play()},{passive:true});
     }
     document.addEventListener('visibilitychange',()=>{
@@ -208,8 +206,8 @@ void main(){
   gl_Position=vec4(uv*2.-1.,0.,1.);
 }`;
 
-// Equazione delle onde a passo fisso. R e G sono due altezze successive.
-// Il bordo assorbe l'energia prima che torni verso il centro.
+
+
 const waveFS=`#version 300 es
 precision highp float;
 uniform highp sampler2D state;
@@ -231,8 +229,8 @@ void main(){
   result=vec4(nextH,h.x,0.,1.);
 }`;
 
-// Fasci di raggi paralleli rifratti da una superficie di onde direzionali.
-// Due profondità, direzioni e fasi indipendenti. La mesh si estende oltre lo schermo.
+
+
 const sunVS=`#version 300 es
 precision highp float;
 uniform vec2 viewport;
@@ -266,7 +264,7 @@ in vec2 origin;
 flat in vec2 layer;
 out vec4 result;
 void main(){
-  // La stessa energia si concentra dove si riduce l'area della proiezione.
+
   vec2 x=dFdx(origin),y=dFdy(origin);
   float gain=abs(x.x*y.y-x.y*y.x)*texels.x*texels.y;
   result=vec4(layer*min(.92,gain*.093),0.,0.);
@@ -330,7 +328,7 @@ void main(){
              vec3(1.,.80,.45)*smoothstep(.11,.68,focus)*.45;
   float glint=dot(slope,vec2(.52,.85));
   vec3 rgb=water+reach*light+vec3(.51,.83,.68)*glint*(.63+sun);
-  // Nelle interne la luce si rarefà in profondità e riaffiora in chiusura.
+
   if(immersion.x>=0.){
     float z=immersion.x;
     float warm=immersion.z, clearWater=immersion.w;
@@ -344,7 +342,7 @@ void main(){
     result=vec4(mix(vec3(.006,.055,.067),rgb,smoothstep(0.,.78,seconds)),1.);
     return;
   }
-  // Il limite vale anche nei punti di massima concentrazione della luce.
+
   float small=max(shadow(screen,boxes[0],78.*unitSize),shadow(screen,boxes[1],98.*unitSize));
   small=max(small,shadow(screen,boxes[2],76.*unitSize));
   small=max(small,smoothstep(shore-52.,shore,screen.y));
@@ -450,7 +448,7 @@ function ocean(gl){
       gl.uniform2f(sun.viewport,w,h);gl.uniform1f(sun.unitSize,unit);
       gl.useProgram(sea.id);
       gl.uniform2f(sea.viewport,w,h);gl.uniform1f(sea.unitSize,unit);
-      // Ricostruisci l'onda iniziale solo per uno scatto o per il primo fotogramma.
+
       steps=(!layout||still)&&seconds<3?0:Math.max(1,Math.floor(seconds*stepRate));
       life=0;drop=null;
     }
@@ -459,7 +457,7 @@ function ocean(gl){
     layout=photos.map(el=>local(el.getBoundingClientRect()));
     const rect=sel=>local(document.querySelector(sel).getBoundingClientRect());
     const boxes=[rect('.logo'),rect(width<=820?'.menu-btn':'.menu'),rect('.sotto')];
-    // Un rettangolo per riga effettiva, anche quando il font locale finisce di caricarsi.
+
     const lines=[];
     const walker=document.createTreeWalker(document.querySelector('h1'),NodeFilter.SHOW_TEXT);
     const range=document.createRange();
@@ -488,7 +486,7 @@ function ocean(gl){
   }
   function propagate(seconds){
     const until=Math.floor(seconds*stepRate);
-    // Dopo una pausa lunga il campo torna a riposo senza rallentare la rivelazione.
+
     if(!still&&until-steps>stepRate*.4){
       steps=until-1;
       life=0;
@@ -588,7 +586,7 @@ function startOcean(){
       const gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:still});
       if(!gl||!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'))){fallback();return}
       surface=ocean(gl);
-      // Lente d'acqua sulle foto spenta: deformava viso e occhi al passaggio (Luca 23/12 17:20).
+
     }
     dirty=true;
     tick(performance.now());

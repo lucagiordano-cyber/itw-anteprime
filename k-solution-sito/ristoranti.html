@@ -8,8 +8,8 @@
 <meta name="description" content="Impianti sopra o sotto banco per acqua liscia e frizzante. Bottiglie in vetro col logo del locale. Richiedi una consulenza.">
 <meta name="theme-color" content="#042A30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23042A30'/%3E%3Cpath d='M16 3V14M16 14L6 29M16 14L26 29' fill='none' stroke='%23FFD27F' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<!-- Superficie · Archivo variabile locale (OFL 1.1) · Video di Claudia, K-Solution. -->
-<link rel="stylesheet" href="stile.css">
+
+<link rel="stylesheet" href="stile.css?v=3019">
 </head>
 <body class="interna ristoranti">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -30,68 +30,72 @@
         </div>
       </details>
       <a href="servizi.html">Servizi</a>
-      <a href="collabora.html">Collabora con noi</a>
+      <a href="collabora.html">Il tuo locale</a>
       <a href="contatti.html">Contatti</a>
     </nav></header>
 <main id="contenuto">
 <section class="apertura">
 <div class="introduzione"><h1><span class="ac">Acqua</span> per i tavoli, senza casse da portare</h1>
-<div><p>Impianti sopra o sotto banco per ristoranti, pub e bar.</p><a class="azione" href="contatti.html?per=locale">Richiedi una consulenza</a></div></div>
-<div class="film"><img class="claudia" src="assets/claudia-riempie-poster-05.jpg" alt="Claudia riempie una bottiglia al banco" width="1280" height="720" decoding="async">
-          <video class="claudia" width="1280" height="720" aria-label="Claudia riempie una bottiglia al banco" muted playsinline preload="auto" poster="assets/claudia-riempie-poster-05.jpg"><source src="assets/claudia-riempie.mp4" type="video/mp4"></video></div>
+<div><p>Ti aiutiamo a crescere e a modernizzare la tua attività. Risparmi tempo e denaro da reinvestire nel tuo locale.</p><a class="azione" href="contatti.html?per=locale">Richiedi una consulenza</a></div></div>
+<div class="film parla"><video id="parla" width="1280" height="720" aria-label="Claudia presenta K-Solution, 10 secondi con audio" playsinline preload="metadata" poster="img-morbida/claudia-parla.jpg"><source src="img-morbida/claudia-parla.mp4" type="video/mp4"></video>
+<button type="button" class="avvia" aria-label="Avvia il video di Claudia con l'audio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#FFD27F"/><path d="M26 20v24l20-12z" fill="#042A30"/></svg></button></div>
 </section>
-<section class="vantaggi coppia">
-<h2>In magazzino si libera <span class="ac">spazio</span></h2>
-<ul><li>Nessuna cassa d'acqua da impilare.</li><li>In sala gira meno plastica.</li><li>Liscia o frizzante, l'acqua è lì quando il tavolo la chiede.</li></ul>
+<section class="conti">
+<h2>Quanto ti costa davvero l'<span class="ac">acqua in bottiglia</span>?</h2>
+<div class="due nac">
+<div class="senza"><h3>Senza erogatore</h3><ul>
+<li><b>Acquisto</b> Paghi ogni bottiglia, ogni&nbsp;giorno.</li>
+<li><b>Tempo</b> Ordini, scarichi e&nbsp;sistemi le casse.</li>
+<li><b>Spazio</b> Scorte e vuoti occupano il&nbsp;magazzino.</li>
+<li><b>Fatica</b> Sposti casse e rifornisci i&nbsp;frigoriferi.</li></ul></div>
+<div class="con"><h3>Con erogatore</h3><ul>
+<li><b>Acquisto</b> Riempi le tue bottiglie al banco.</li>
+<li><b>Tempo</b> Niente ordini né&nbsp;casse da&nbsp;scaricare.</li>
+<li><b>Spazio</b> Il magazzino si libera da scorte e&nbsp;vuoti.</li>
+<li><b>Fatica</b> Niente casse da&nbsp;spostare.</li></ul></div>
+</div>
 </section>
 <section class="catalogo">
-<div class="scelta-banco">
-<div id="posto"><h2>Scegli il <span class="ac">posto</span><br>per l'impianto</h2></div>
+<h2 id="posto">Sopra banco o <span class="ac">sotto banco</span>?</h2>
 <fieldset aria-labelledby="posto" class="banchi">
-<label><input type="radio" name="banco" value="sopra" checked>
-<span>Sopra banco</span><small>Impianto e rubinetti stanno insieme, sul piano.</small></label>
-<label><input type="radio" name="banco" value="sotto">
-<span>Sotto banco</span><small>L'impianto resta nascosto. Sul banco si vede solo la colonnina con i rubinetti.</small></label>
+<label><input type="radio" name="banco" value="sopra" checked><img src="img/sopra-40.jpg" alt="" width="1200" height="1500" decoding="async">
+<span class="voce"><span>Sopra banco</span><small>Impianto e rubinetti insieme, sul banco.</small></span></label>
+<label><input type="radio" name="banco" value="sotto"><img src="img/colonnina.jpg" alt="" width="1200" height="1500" decoding="async">
+<span class="voce"><span>Sotto banco</span><small>Sul banco resta solo la colonnina.</small></span></label>
 </fieldset>
-<div class="anteprima-banco">
-<img class="sopra" src="img/sopra-40.jpg" alt="Rubinetti e impianto insieme sul piano" width="1200" height="1500" loading="lazy" decoding="async">
-<img class="sotto-banco" src="img/colonnina.jpg" alt="Solo la colonnina a vista sul banco" width="1200" height="1500" loading="lazy" decoding="async">
-</div>
-</div>
-<div class="capacita"><h2>Scegli quanti <span class="ac">litri</span> servono al locale</h2>
-<p>I litri l'ora dicono quanta acqua fredda prepara l'impianto.</p></div>
+<p class="acque-tutti">Tutti con acqua naturale, fredda e frizzante</p>
 <div class="modelli" aria-live="polite">
 <div class="sopra">
 <article class="modello">
-<img src="img/sopra-15.jpg" alt="Impianto compatto sopra banco da 15 litri l'ora" width="1200" height="1500" loading="lazy" decoding="async">
-<div><h3>Sopra banco<span class="virgola">, </span><strong class="litri">15</strong> litri l'ora</h3><p>Compatto e pratico, per bar e piccole produzioni: acqua naturale, fredda e frizzante.</p></div>
+<img src="img/sopra-15.jpg" alt="Impianto compatto sopra banco da 18,5 litri l'ora" width="1200" height="1500" loading="lazy" decoding="async">
+<div><h3><span class="virgola">Sopra banco, </span><strong class="litri">18,5</strong>&nbsp;<abbr class="unita" title="litri all'ora">l/h</abbr></h3><div class="misure"><p>19&nbsp;×&nbsp;46&nbsp;×&nbsp;41&nbsp;cm</p></div></div>
 </article>
 <article class="modello">
 <img src="img/sopra-40.jpg" alt="Impianto sopra banco a tre rubinetti" width="1200" height="1500" loading="lazy" decoding="async">
-<div><h3>Sopra banco<span class="virgola">, </span><strong class="litri">40, 80 o 120</strong> litri l'ora</h3><p>Pratico, robusto e affidabile, con tre rubinetti: naturale, fredda e frizzante.</p></div>
+<div><h3><span class="virgola">Sopra banco, </span><strong class="litri">40, 80 o 120</strong>&nbsp;<abbr class="unita" title="litri all'ora">l/h</abbr></h3><div class="misure"><p>40 l/h: 28&nbsp;×&nbsp;57&nbsp;×&nbsp;50&nbsp;cm</p><p>120 l/h: 36&nbsp;×&nbsp;72&nbsp;×&nbsp;61&nbsp;cm</p></div></div>
 </article>
 <article class="modello">
 <img src="img/sopra-60.jpg" alt="Impianto sopra banco con schermo tattile" width="1200" height="1500" loading="lazy" decoding="async">
-<div><h3>Sopra banco<span class="virgola">, </span><strong class="litri">60</strong> litri l'ora</h3><p>Acqua a temperatura ambiente, fredda o frizzante: si sceglie toccando lo schermo.</p></div>
+<div><h3><span class="virgola">Sopra banco, </span><strong class="litri">60</strong>&nbsp;<abbr class="unita" title="litri all'ora">l/h</abbr></h3><div class="misure"><p>18,7&nbsp;×&nbsp;54&nbsp;×&nbsp;42&nbsp;cm</p></div></div>
 </article>
 </div>
 <div class="sotto-banco">
 <article class="modello">
 <img src="img/sotto-40.jpg" alt="Impianto da installare sotto il banco" width="1200" height="1500" loading="lazy" decoding="async">
-<div><h3>Sotto banco<span class="virgola">, </span><strong class="litri">40, 80 o 120</strong> litri l'ora</h3><p>Compatto, robusto e affidabile: acqua naturale, fredda e frizzante.</p><div class="misure"><p>Larghezza × profondità × altezza</p>
-<p>40 litri: 28&nbsp;×&nbsp;40&nbsp;×&nbsp;43&nbsp;cm</p>
-<p>80 litri: 32&nbsp;×&nbsp;50&nbsp;×&nbsp;48&nbsp;cm</p>
-<p>120 litri: 36&nbsp;×&nbsp;54&nbsp;×&nbsp;53&nbsp;cm</p></div></div>
+<div><h3><span class="virgola">Sotto banco, </span><strong class="litri">40, 80 o 120</strong>&nbsp;<abbr class="unita" title="litri all'ora">l/h</abbr></h3><div class="misure"><p>40 l/h: 28&nbsp;×&nbsp;40&nbsp;×&nbsp;43&nbsp;cm</p>
+<p>80 l/h: 32&nbsp;×&nbsp;50&nbsp;×&nbsp;48&nbsp;cm</p>
+<p>120 l/h: 36&nbsp;×&nbsp;54&nbsp;×&nbsp;53&nbsp;cm</p></div></div>
 </article>
 <article class="modello">
 <img src="img/colonnina.jpg" alt="Colonnina in acciaio con tre rubinetti e raccogligocce" width="1200" height="1500" loading="lazy" decoding="async">
-<div><h3>Con il sotto banco<span class="virgola">, </span><strong class="litri">Colonnina</strong> in acciaio inox</h3><p>A tre rubinetti, con il raccogligocce.</p></div>
+<div><h3><span class="virgola">Con il sotto banco, </span><strong class="litri">Colonnina</strong> in acciaio inox</h3><p>A tre rubinetti, con il raccogligocce.</p></div>
 </article>
 </div>
 </div>
+<p class="legenda">Misure: larghezza × profondità × altezza. l/h: litri di acqua fredda all'ora.</p>
 </section>
 <section class="bottiglie coppia"><div><h2>In tavola arriva il tuo <span class="ac">logo</span></h2>
-<p>Bottiglie in vetro eleganti e riutilizzabili, col logo del locale.</p></div><img src="img/claudia-bottiglie.jpg" alt="Claudia riempie al banco le bottiglie con il nome del locale" width="1024" height="1330" loading="lazy" decoding="async"></section>
+<p>Bottiglie in vetro eleganti e riutilizzabili, col logo del locale.</p></div><img src="img-morbida/bottiglie-tavola.jpg" alt="Due bottiglie d'acqua in vetro sul tavolo di un ristorante, col logo del locale" width="1400" height="1120" loading="lazy" decoding="async"></section>
 <section class="chiusura" data-luce>
 <h2>Un consulente ti aiuta a <span class="ac">scegliere</span></h2>
 <p>Racconta quanti coperti servi e quanto posto c'è al banco.</p>
@@ -105,12 +109,25 @@
 <a class="voce" href="casa.html">Casa</a>
 <a class="voce" href="servizi.html">Servizi</a>
 <a class="voce" href="chi-siamo.html">Chi siamo</a>
-<a class="voce" href="collabora.html">Collabora con noi</a>
+<a class="voce" href="collabora.html">Il tuo locale</a>
 <a class="voce" href="contatti.html">Contatti</a></nav>
   <a class="rimando" href="contatti.html">Richiedi una consulenza</a>
   <div class="dati"><p>Ksolution S.r.l.s. · Sede legale: via delle Giunchiglie 41, 00172&nbsp;Roma · P.IVA 17929781007</p><div><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></div></div>
 </footer>
-<script src="a-capo.js"></script>
-<script src="mare.js?v=3"></script>
+<script src="a-capo.js?v=3013"></script>
+<style>
+/* copia di prova 24/12: il video di Claudia parte con un clic, con l'audio */
+.interna.ristoranti .film.parla{aspect-ratio:16/9;max-height:none}
+.film.parla video{width:100%;height:100%;object-fit:cover;display:block!important}
+.film.parla .avvia{position:absolute;left:18px;bottom:18px;width:68px;height:68px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%!important}
+.film.parla .avvia svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.film.parla .avvia:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+<script>
+(()=>{const v=document.getElementById('parla'),b=document.querySelector('.avvia');
+b.addEventListener('click',()=>{v.controls=true;b.hidden=true;v.play()});
+v.addEventListener('ended',()=>{v.controls=false;b.hidden=false;v.load()});})();
+</script>
+<script src="mare.js?v=2912"></script>
 </body>
 </html>

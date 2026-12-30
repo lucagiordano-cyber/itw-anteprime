@@ -1,4 +1,4 @@
-@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("assets/archivo-latin-wdth-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url("fonts/archivo-latin-wdth-normal.woff2") format("woff2")}
 
 :root{
   --fondo:#07363C;
@@ -25,14 +25,14 @@ a{color:inherit}
   background:radial-gradient(75% 85% at 90% 0%,#1C8E8A 0%,rgba(28,142,138,0) 75%),
              linear-gradient(180deg,#0C5F64 0%,#084349 55%,#042A30 100%);
 }
-/* Il mare statico è la base, anche senza JavaScript. Luce attenuata sotto la testata. */
+
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(to bottom,rgba(0,30,34,.43) 0%,rgba(0,30,34,.35) 80px,rgba(0,30,34,.27) 32%,transparent 75%)}
 #mare{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #mare[hidden]{display:none}
 .filtri{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
 
-/* ---------- testata ---------- */
+
 .testata{position:relative;z-index:30;flex:none;display:flex;align-items:center;justify-content:space-between;height:clamp(56px,8.9vh,80px);padding:0 var(--m)}
 .logo{position:relative;z-index:25;text-decoration:none;color:var(--testo);font-weight:800;font-stretch:125%;font-size:22px;letter-spacing:-.01em;line-height:1}
 .menu{display:flex;gap:40px}
@@ -44,7 +44,7 @@ a{color:inherit}
 .menu-btn[aria-expanded="true"] .b{display:none}
 .menu-btn[aria-expanded="true"] .x{display:block}
 
-/* ---------- corpo ---------- */
+
 main{position:relative;z-index:3;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 var(--m) clamp(40px,6.2vh,56px)}
 .tit{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(8px,1.4vh,14px);padding-top:clamp(2px,1.6vh,16px)}
 .sotto{font-size:clamp(16px,1.35vw,22px);font-weight:500;line-height:1.3;color:var(--secondario)}
@@ -72,7 +72,7 @@ h1 .ac{color:var(--sole)}
 @keyframes targa{from{opacity:0}}
 html:not(.fermo) .nome{animation:targa .5s ease-out .75s backwards}
 
-/* ---------- fascia partner ---------- */
+
 .fascia{flex:none;display:grid;grid-template-columns:4fr 8fr;gap:24px;align-items:center;margin-top:clamp(18px,3.4vh,34px);text-decoration:none;color:var(--testo)}
 .q{font-size:20px;line-height:1.28;font-weight:500;letter-spacing:-.005em}
 .q span{display:block}
@@ -94,7 +94,7 @@ html:not(.fermo) .nome{animation:targa .5s ease-out .75s backwards}
   .menu.aperto{overflow-y:auto;justify-content:flex-start;background:var(--fondo)}
 }
 @media (min-width:1920px){.q{font-size:22px}.nodi li{font-size:24px}}
-/* ---------- computer stretti ---------- */
+
 @media (min-width:821px) and (max-width:1100px){
   .fascia{grid-template-columns:1fr;gap:14px}
   .q span{display:inline}
@@ -106,18 +106,18 @@ html:not(.fermo) .nome{animation:targa .5s ease-out .75s backwards}
   .nome{padding:12px 16px;gap:16px}
 }
 
-/* Nelle finestre molto basse si scorre per mantenere intere le foto. */
+
 @media (min-width:821px) and (max-height:500px){
   .hero{height:auto;min-height:100vh;min-height:100svh}
   main{flex:1 0 auto;min-height:auto;padding-bottom:14px}
   .ingressi{flex:none}
   .foto{flex:none;height:clamp(170px,calc(100vh - 206px),calc((100vw - 2*var(--m) - 24px)*.28125));height:clamp(170px,calc(100svh - 206px),calc((100vw - 2*var(--m) - 24px)*.28125))}
   .foto .casa{object-position:50% 38%}
-  /* ritaglio alto: restano testa (y 46 su 720) e bottiglia (y 625) */
+  
   .foto .claudia{object-position:50% 25%;transform:none;transform-origin:50% 40%}
 }
 
-/* ---------- telefono e finestre strette ---------- */
+
 br.st{display:none}
 @media (max-width:820px){
   :root{--m:20px}
@@ -130,7 +130,7 @@ br.st{display:none}
   h1 .r>span{white-space:normal}
   h1 .r{display:block}
   .sotto{text-wrap:balance}
-  /* la pagina può scorrere in basso: le foto restano intere invece di schiacciarsi in un solo schermo */
+  
   .hero{height:auto;min-height:100vh;min-height:100svh}
   main{flex:1 0 auto;min-height:auto}
   .testata{height:clamp(52px,7.8vh,80px)}
@@ -138,7 +138,7 @@ br.st{display:none}
   .ingressi{flex:none;grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}
   .foto{flex:none;height:clamp(calc((100vw - 40px)*.48),calc((100vh - 400px)/2),calc((100vw - 40px)*.5625));height:clamp(calc((100vw - 40px)*.48),calc((100svh - 400px)/2),calc((100vw - 40px)*.5625))}
   .foto .casa{object-position:50% 38%}
-  /* ritaglio alto: restano testa (y 46 su 720) e bottiglia (y 625) */
+  
   .foto .claudia{object-position:50% 25%;transform:none;transform-origin:50% 40%}
   .nome{position:static;order:2;display:block;padding:4px 0 0;background:none;font-size:18px;line-height:1.2;white-space:nowrap;opacity:1}
   .nome span{display:inline}
@@ -152,14 +152,14 @@ br.st{display:none}
   main{padding-bottom:14px}
   html:has(.menu.aperto){overflow:hidden}
 }
-/* titolo su quattro righe intere: mai «gestire» da solo a capo */
+
 @media (max-width:599px){br.st{display:inline}}
 @media (min-width:600px) and (max-width:820px){
   h1{font-size:clamp(34px,calc((100vw - 2*var(--m))/14.8),54px)}
 }
-/* sotto i 360 px le cinque voci non stanno in riga: 3 e 2, mai una da sola */
+
 @media (max-width:359px){.nodi{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}}
-/* affiancate solo dove ci stanno intere: finestra stretta ma più larga che alta */
+
 @media (min-width:560px) and (max-width:820px) and (min-aspect-ratio:1/1){
   .ingressi{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
   .foto{height:auto;aspect-ratio:16/9}
@@ -181,7 +181,7 @@ br.st{display:none}
 .logo{display:flex;min-height:44px;align-items:center}
 html.fermo *{transition:none!important}
 
-/* Navigazione comune. Anche il sottomenu funziona senza script. */
+
 [hidden]{display:none!important}
 summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -202,7 +202,7 @@ summary::-webkit-details-marker{display:none}
   .testata:not(.pronta) .menu :is(a,summary){font-size:16px;font-weight:600;display:flex;align-items:center}
 }
 
-/* Un solo fondale, indipendente dall'altezza del documento. */
+
 .interna{
   --testata:clamp(56px,8.9vh,80px);
   --riga:1px solid rgb(221 242 236 / .32);
@@ -251,7 +251,7 @@ summary::-webkit-details-marker{display:none}
 .chi-siamo .chiusura p{max-width:54ch}
 .chiusura>.rimando{margin-top:16px}
 
-/* Ristoranti. Il film resta largo, con il banco e la bottiglia in campo. */
+
 .ristoranti .apertura{grid-template-columns:40% 1fr;gap:3vw}
 .ristoranti h1{font-size:clamp(38px,min(4.65vw,9svh),82px)}
 .film{width:100%;position:relative;overflow:hidden;aspect-ratio:1.44;max-height:74svh;min-width:0}
@@ -287,7 +287,7 @@ summary::-webkit-details-marker{display:none}
 .misure p:first-child{margin-bottom:6px}
 .interna .bottiglie{grid-template-columns:4fr 6fr}
 
-/* Casa. Foto intera, poi confronto sulla stessa superficie. */
+
 .casa .apertura{grid-template-columns:minmax(0,1fr) 44%;gap:3.4vw}
 .casa .apertura>img{grid-area:1/1;max-height:75svh;aspect-ratio:1.14;object-position:48% 50%}
 .pesi>img{margin-top:var(--spazio)}
@@ -317,7 +317,7 @@ summary::-webkit-details-marker{display:none}
 .elenco details div{padding:0 0 1.6em}
 .acque details div{margin-left:25%}
 
-/* Rete di partner. La sala occupa tutto lo spazio sotto il titolo. */
+
 .collabora .apertura{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4svh}
 .collabora .introduzione{display:grid;grid-template-columns:1.75fr 1fr;align-items:end;gap:4vw}
 .collabora .introduzione>div{margin:0}
@@ -331,7 +331,7 @@ summary::-webkit-details-marker{display:none}
 .collabora main>.chiusura{padding-bottom:calc(var(--pausa)*.6)}
 .progetto h2,.locali h2{font-size:clamp(30px,3.8vw,64px)}
 
-/* Storia e servizi */
+
 @media(min-width:821px){
   .chi-siamo .apertura{grid-template-columns:1.55fr 1fr;align-content:center;row-gap:4svh}
   .chi-siamo .introduzione{display:contents}
@@ -351,7 +351,7 @@ summary::-webkit-details-marker{display:none}
 .passi h3{font-size:clamp(32px,4vw,70px)}
 .passi p{max-width:34ch}
 
-/* Contatti */
+
 .contatto{grid-template-columns:36% minmax(0,1fr);align-items:start;min-height:calc(100svh - var(--testata));padding-block:clamp(24px,5svh,70px) var(--pausa)}
 .contatto h1{font-size:clamp(36px,4.35vw,76px)}
 .contatto .introduzione{position:sticky;top:15svh;margin-top:8svh}
@@ -462,13 +462,13 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .banchi input{appearance:auto}
 }
 
-/* ---------- giro 2 · 22/12/2026: meno vuoti, riflessi piu' quieti sotto i testi ---------- */
+
 .interna{--pausa:clamp(52px,6vw,104px);--spazio:clamp(24px,3.6vw,64px)}
 .interna #mare{opacity:.62}
 .interna .chiusura{min-height:0;padding-block:calc(var(--pausa)*1.25)!important}
 .interna .origine{min-height:0;align-items:end}
 .virgola{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-/* quattro passi in una sola schermata */
+
 .interna .passi{display:block;padding-block:var(--pausa)}
 .passi>div{position:static;margin:0 0 var(--spazio)}
 .passi ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,44px);counter-reset:passo}
@@ -477,7 +477,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
 .passi li::before{content:counter(passo);display:block;font-weight:820;font-stretch:120%;font-size:clamp(56px,6.2vw,112px);line-height:1;letter-spacing:-.04em;color:var(--sole);margin-bottom:.28em}
 .passi h3{font-size:clamp(23px,1.95vw,34px)}
 .passi li p{margin-top:12px;font-size:clamp(17px,1.25vw,21px)}
-/* testi legali: si leggono, non gridano */
+
 .interna #testo-legale h1{font-size:clamp(36px,4.4vw,72px);margin-bottom:.6em}
 .interna #testo-legale h2{font-size:clamp(21px,1.7vw,28px);margin:1.7em 0 .5em;line-height:1.2;letter-spacing:-.01em}
 .interna #testo-legale p{font-size:18px;line-height:1.55;max-width:66ch;margin:0 0 .8em}
@@ -496,7 +496,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .coppia h2+p{margin-top:14px}
 }
 
-/* ---------- giro 3 · 22/12/2026: correzioni del direttore creativo ---------- */
+
 .interna .modello img,.interna .anteprima-banco img{background:none;width:auto;height:auto;max-width:100%;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(transparent,#000 12%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent),linear-gradient(transparent,#000 12%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 .interna .anteprima-banco img{height:min(73svh,46vw);margin-inline:auto}
 .interna .pesi .coppia,.interna .pesi.coppia{display:block}
@@ -521,7 +521,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
 @media(max-width:820px){.interna .anteprima-banco img{height:46svh}}
 @media(max-width:600px){.interna .modello img{height:min(100vw,50svh);margin-inline:auto}}
 
-/* ---------- home: due foto, e sotto il rettangolo per chi apre un locale (Luca 22/12 16:55 e 17:02) ---------- */
+
 .nuovo-locale{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px 32px;margin-top:clamp(14px,2.4vh,24px);padding:clamp(14px,2.1vh,20px) 24px;background:#0E5E62;color:var(--testo);text-decoration:none;transition:background .25s,color .25s}
 .nuovo-locale .titolo{display:flex;align-items:center;gap:20px;font-weight:700;font-size:clamp(20px,1.8vw,32px);line-height:1.05;letter-spacing:-.01em;white-space:nowrap}
 .nuovo-locale svg{flex:none;width:36px;height:14px;color:var(--sole);transition:transform .3s var(--curva)}
@@ -529,7 +529,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
 @media(hover:hover){.nuovo-locale:hover{background:var(--sole);color:#042A30}.nuovo-locale:hover :is(svg,.rete){color:inherit}.nuovo-locale:hover svg{transform:translateX(6px)}}
 @media(max-width:820px){.nuovo-locale{flex-direction:column;align-items:flex-start;gap:3px;margin-top:10px;padding:12px}.nuovo-locale .titolo{font-size:18px;gap:10px}.nuovo-locale svg{width:22px;height:10px}.nuovo-locale .rete{font-size:15px}}
 
-/* ---------- giro 4 · telefono: meno vuoti, meno scorrimento (Luca 22/12 16:57) ---------- */
+
 @media(max-width:820px){
   .interna{--pausa:34px;--spazio:20px}
   .interna .chiusura{padding-block:var(--pausa)!important}
@@ -538,10 +538,10 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .capacita{margin-top:34px;gap:8px}
   .interna .banchi{margin:16px 0 20px}
   .banchi label{padding-block:12px;gap:6px}
-  /* gli impianti si vedono subito sotto: la foto della scelta sarebbe un doppione */
+  
   .interna .anteprima-banco{display:none}
   .vantaggi li{padding-block:11px!important}
-  /* foto accanto al testo, tre impianti in poco più di una schermata */
+  
   .interna .modello{display:grid;grid-template-columns:36% minmax(0,1fr);gap:16px;align-items:center;padding-block:14px}
   .interna .modello img{height:auto;max-height:none;width:100%;margin:0}
   .modello h3{font-size:17px;line-height:1.15}
@@ -557,7 +557,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .interna footer>.rimando{display:none}
   footer nav{gap:0 16px}
 }
-/* home su telefono: titolo, due foto e rettangolo in una schermata, etichetta sulla foto */
+
 @media(max-width:559px),(max-width:820px) and (max-aspect-ratio:1/1){
   .hero main{padding-bottom:16px}
   .hero .ingressi{flex:1 0 auto;grid-template-rows:repeat(2,minmax(150px,1fr));gap:10px}
@@ -566,7 +566,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .hero .nome{position:absolute;display:flex;padding:9px 12px;background:#F6FCF8;color:#06292D;--sole:#00736F;font-size:17px;line-height:1.1}
 }
 
-/* ---------- forma «Morbide» in tutto il sito (Luca 22/12 17:06) ---------- */
+
 :root{--giro:30px;--giro-tasto:16px;--giro-campo:12px}
 .hero .foto{border-radius:var(--giro)}
 .hero .nome{left:14px;bottom:14px;border-radius:20px}
@@ -585,7 +585,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .prodotti div{border-radius:0}
 }
 
-/* ---------- schede impianti tutte uguali: un solo corpo per i litri (Luca 22/12 17:26) ---------- */
+
 .interna .modello h3{font-size:clamp(18px,1.5vw,25px);font-stretch:108%;font-weight:600;line-height:1.2;margin:0}
 .interna .modello .litri{font-size:clamp(40px,3.9vw,66px);line-height:1.05;font-stretch:112%;letter-spacing:-.04em;margin-block:.06em .1em;white-space:nowrap}
 .interna .modello p{margin-top:12px}
@@ -597,34 +597,34 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .interna .modello p{margin-top:6px}
 }
 
-/* ---------- giro 5 · computer: contenuto centrato, niente testi schiacciati a sinistra (Luca 22/12 17:30) ---------- */
+
 @media(min-width:821px){
   .interna{--lato:max(var(--m),calc((100vw - 1240px)/2),6vw)}
   .interna .testata{padding-inline:var(--lato)}
   .interna main,.interna footer{max-width:none;padding-inline:var(--lato)}
   .interna p{max-width:60ch;text-wrap:balance}
   .introduzione p{max-width:46ch}
-  /* aperture: testo e foto a meta', titolo su due o tre righe */
+  
   .interna.ristoranti .apertura,.interna.casa .apertura,.interna.servizi .apertura{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(36px,5vw,80px)}
   .interna.casa .apertura{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
   .interna.ristoranti h1,.interna.casa h1,.interna.servizi h1{font-size:clamp(36px,min(4.1vw,8.6svh),64px);max-width:none}
   .interna.ristoranti .film{aspect-ratio:1.15}
   .interna.servizi .apertura img{max-height:62svh;aspect-ratio:1/1;width:100%}
   .interna h2{font-size:clamp(32px,3.7vw,60px)}
-  /* titoli che stanno da soli sopra un elenco o una foto: al centro */
+  
   .pesi,.tipi>h2,.rete>h2,.passi>div,.capacita{text-align:center}
   .interna :is(.pesi,.tipi,.rete,.passi) h2{margin-inline:auto;max-width:26ch}
   .interna .pesi p{margin-inline:auto}
   .interna .capacita{display:block}
   .capacita h2{margin-inline:auto;max-width:none!important}
   .interna .capacita p{margin:16px auto 0;max-width:none}
-  /* schede e passi centrati sotto la loro foto o il loro numero */
+  
   .interna .modello{text-align:center}
   .interna .modello p{margin-inline:auto;max-width:32ch}
   .interna .modello img{margin-inline:auto}
   .passi li{text-align:center}
   .passi li p{margin-inline:auto}
-  /* testo e foto affiancati: il testo sta al centro della sua colonna */
+  
   .interna .coppia{gap:clamp(40px,6vw,96px)}
   .vantaggi h2,.origine h2,.locali h2,.progetto h2{max-width:none}
   .interna .origine{align-items:center}
@@ -642,7 +642,7 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .interna .modello .litri{font-size:clamp(32px,3.9vw,40px)}
 }
 @media(min-width:821px){
-  /* blocchi di solo testo: una colonna al centro */
+  
   .interna :is(.vantaggi,.origine,.locali,.progetto).coppia{display:block;text-align:center}
   .interna :is(.vantaggi,.origine,.locali,.progetto) h2{margin-inline:auto;max-width:24ch}
   .interna :is(.origine,.locali,.progetto) p{margin:clamp(16px,1.6vw,26px) auto 0}
@@ -653,11 +653,11 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .interna .passi h3{font-size:clamp(20px,1.55vw,26px)}
 }
 
-/* 22/12 sera: nei titoli mai una parola spezzata; Contatti: «ti richiamiamo» intero nella colonna */
+
 .interna :is(h1,h2,h3){overflow-wrap:normal;word-break:normal;hyphens:manual}
 @media(min-width:821px){.interna.contatti .contatto h1{font-size:clamp(28px,3.3vw,50px)}}
 
-/* 22/12 sera, giro del direttore creativo */
+
 .interna .modello .misure p{margin-inline:auto}
 @media(min-width:821px){
   .interna.collabora .introduzione{display:block}
@@ -676,9 +676,9 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .interna.chi-siamo .chiusura :is(h2,p){margin-inline:0}
 }
 
-/* ---------- home: riga sotto il titolo più grande e piena, si legge sul mare (Luca 23/12 17:24) ---------- */
+
 .hero .sotto{font-weight:600;color:var(--testo)}
-/* titolo al centro (Luca 23/12 17:32) */
+
 .hero .tit{align-items:center;text-align:center}
 @media(min-width:821px){
   .hero .tit{gap:clamp(12px,2vh,22px)}
@@ -686,10 +686,10 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
 }
 @media(max-width:820px){.hero .sotto{font-size:17px}}
 
-/* ---------- le foto di Claudia al posto delle nostre (Luca 23/12 16:47) ---------- */
+
 .hero .foto .casa{object-position:70% 30%}
 .interna.casa .apertura>img{object-position:60% 30%}
-.interna.chi-siamo .apertura>img{object-position:50% 22%}
+.interna.chi-siamo .apertura>img{object-position:50% 12%}
 .interna .bottiglie>img{aspect-ratio:1/1.24;object-position:50% 0}
 .interna .confronto figcaption{top:auto;bottom:12px}
 .interna .pesi>img{aspect-ratio:1.1;object-position:50% 30%}
@@ -698,8 +698,219 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
   .interna .pesi :is(h2,p){margin-inline:0}
   .interna .pesi>img{margin-top:0;max-height:70svh}
   .interna .bottiglie{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
-  /* Casa: le due foto larghe uguali e alternate (direttore creativo 23/12) */
+  
   .interna .cucina.coppia{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
   .interna .cucina.coppia>.confronto{order:-1}
-  .interna .bottiglie>img{max-height:78svh}
+}
+
+
+
+.interna{--pausa:clamp(34px,3.6vw,60px);--spazio:clamp(20px,2.6vw,44px);--carta:#0B4B50;--chiaro:#F6FCF8;--scuro:#06292D}
+.interna .apertura{min-height:0;padding-block:clamp(14px,3svh,34px) clamp(26px,4svh,46px)}
+.interna .chiusura{padding-block:var(--pausa)!important}
+.interna h2,.interna .chiusura h2{font-size:clamp(30px,3.3vw,52px)}
+.interna .bottiglie>img{max-height:56svh}
+.interna .pesi>img{max-height:58svh}
+.interna footer{padding-block:34px 22px;gap:22px 36px}
+@media(max-width:820px){
+  .interna{--pausa:28px;--spazio:16px}
+  .interna h2,.interna .chiusura h2{font-size:clamp(27px,7.4vw,46px)}
+  .interna .apertura{padding:12px 0 22px}
+}
+
+
+.interna.collabora .apertura{display:block}
+.interna.collabora h1{max-width:24ch}
+.interna main>section.tre{padding-top:0;border-top:0}
+.tre .griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+.tessera{display:flex;flex-direction:column;background:var(--carta);border-radius:var(--giro);overflow:hidden}
+.interna .tessera img{aspect-ratio:1.75;object-fit:cover}
+.tessera>div{padding:clamp(18px,1.7vw,28px)}
+.interna .tessera h2{font-size:clamp(28px,2.5vw,40px);color:var(--sole);max-width:none;text-align:left}
+.interna .tessera h3{font-size:clamp(19px,1.45vw,23px);line-height:1.2;letter-spacing:-.01em;font-stretch:104%;font-weight:750;margin-top:10px}
+.interna .tessera p{font-size:clamp(16px,1.15vw,18px);line-height:1.42;margin-top:10px;max-width:none;text-wrap:pretty}
+@media(max-width:820px){
+  .tre .griglia{grid-template-columns:minmax(0,1fr);gap:14px}
+  .interna .tessera img{aspect-ratio:2}
+  .tessera>div{padding:16px 18px 18px}
+  .interna .tessera h3{margin-top:6px}
+  .interna .tessera p{margin-top:6px}
+}
+
+
+.interna .conti h2{margin-inline:auto;max-width:none;text-align:center}
+.due{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vw,28px);margin-top:clamp(18px,2.2vw,34px)}
+.due>div{border-radius:var(--giro);padding:clamp(18px,2vw,32px);background:var(--carta)}
+.due>.con{background:var(--chiaro);color:var(--scuro)}
+.interna .due h3{font-size:clamp(20px,2vw,32px)}
+.due ul{margin-top:clamp(12px,1.3vw,20px);display:grid;gap:clamp(10px,1vw,16px)}
+.due li{position:relative;padding-left:38px;font-size:clamp(17px,1.3vw,20px);line-height:1.35}
+.due li b{font-weight:800}
+.due li::before{content:"";position:absolute;left:0;top:.06em;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='%23FFD27F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.due .con li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12.5l5.5 5.5L20 6.5' fill='none' stroke='%2300736F' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(max-width:820px){
+  .due>div{padding:16px 14px}
+  .interna .due h3{font-size:18px}
+  .due li{padding-left:0;font-size:16px;line-height:1.3}
+  .due li b{display:block}
+  .due li::before{position:static;display:block;float:left;width:18px;height:18px;margin:1px 7px 0 0}
+}
+
+
+.interna .catalogo>h2{margin-inline:auto;max-width:none;text-align:center}
+.interna .catalogo .banchi{grid-template-columns:1fr 1fr;gap:clamp(10px,1.8vw,28px);margin:clamp(16px,2vw,30px) 0}
+.interna .catalogo .banchi label{position:relative;display:flex;flex-direction:row;align-items:center;gap:clamp(12px,1.8vw,28px);padding:clamp(10px,1vw,16px);border:3px solid transparent;border-radius:var(--giro);background:var(--carta);transition:opacity .25s,border-color .25s}
+.interna .catalogo .banchi input{position:absolute;opacity:0;width:1px;height:1px}
+.interna .catalogo .banchi img{flex:none;width:clamp(84px,10vw,150px);aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:calc(var(--giro) - 10px)}
+.interna .banchi .voce{display:block}
+.interna .banchi .voce span{display:block;font-size:clamp(20px,2.3vw,36px)}
+.interna .banchi .voce small{display:block;margin-top:8px;font-size:clamp(16px,1.15vw,18px);line-height:1.35;font-stretch:100%;font-weight:500}
+.interna .catalogo .banchi label:has(:checked){color:inherit;border-color:var(--sole)}
+.interna .catalogo .banchi label:has(:checked) .voce span{color:var(--sole)}
+.interna .catalogo .banchi label:not(:has(:checked)){opacity:.72}
+.interna .catalogo .banchi label:has(:focus-visible){outline:3px solid var(--sole);outline-offset:4px}
+@media(hover:hover){.interna .catalogo .banchi label:not(:has(:checked)):hover{opacity:.9}}
+.interna .catalogo .legenda{text-align:center;margin:clamp(16px,1.8vw,28px) auto 0;font-size:16px;max-width:none}
+@media(min-width:821px){.interna .modello img{height:min(36svh,26vw)}}
+@media(max-width:820px){
+  .interna .catalogo .banchi label{flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 8px 12px}
+  .interna .banchi .voce small{font-size:15px;margin-top:4px}
+  .interna .modello{padding-block:10px;border-top:0}
+  .interna .modello+.modello{border-top:var(--riga)}
+}
+
+
+.interna.casa .apertura>img{object-position:50% 30%}
+.interna.casa .pesi>img{object-position:60% 30%}
+.impianti{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(18px,2.2vw,34px)}
+.impianto{position:relative;background:#042A30;border-radius:var(--giro);overflow:hidden}
+.interna .impianto img{aspect-ratio:1;object-fit:cover}
+.impianto>div{padding:14px 18px 20px}
+.interna .impianto h3{font-size:clamp(20px,1.6vw,25px);line-height:1.15;letter-spacing:-.015em;font-stretch:108%}
+.interna .impianto p{font-size:clamp(16px,1.1vw,17.5px);line-height:1.4;margin-top:8px;max-width:none;text-wrap:pretty}
+.presto{display:inline-block;margin-top:12px;border:2px solid var(--sole);color:var(--sole);font-size:16px;font-weight:750;line-height:1;padding:7px 11px;border-radius:12px}
+@media(min-width:821px) and (max-width:1100px){.impianti{gap:12px}.impianto>div{padding:12px 14px 16px}.interna .impianto h3{font-size:19px}}
+.interna footer .rimando{justify-content:flex-start}
+@media(max-width:820px){
+  .impianti{grid-template-columns:minmax(0,1fr);gap:12px}
+  .impianto{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center}
+  .interna .impianto img{height:100%;aspect-ratio:.95}
+  .impianto>div{padding:14px 16px}
+  .presto{margin-top:8px}
+}
+
+
+.interna.chi-siamo .origine p+p{margin-top:18px}
+.interna .concessione{font-weight:750;color:var(--sole)}
+
+
+.interna .contatto{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,5vw,80px);min-height:0;padding-block:clamp(20px,5svh,60px) var(--pausa)}
+.interna .contatto .introduzione{position:static;margin:0}
+.interna.contatti .contatto h1{font-size:clamp(34px,4vw,62px)}
+#richiesta{background:var(--chiaro);color:var(--scuro);border-radius:var(--giro);padding:clamp(20px,2.6vw,40px);gap:22px;font-size:17px}
+#richiesta .campo label{font-weight:750;margin-bottom:2px}
+#richiesta .campo label span{font-weight:500;color:#3E6466}
+.interna #richiesta :is(input:not([type=radio],[type=checkbox]),textarea){border:0;border-bottom:2px solid #0B4B50;border-radius:0;background:none;padding:8px 0;min-height:46px;font-size:19px;color:var(--scuro)}
+.interna #richiesta :is(input:not([type=checkbox]),textarea):focus{outline:0;border-bottom-color:#00A39B;box-shadow:0 2px 0 #00A39B}
+#richiesta .campo textarea::placeholder{color:#5B7B7C}
+.interna #richiesta .consenso{min-height:44px;font-size:16px}
+#richiesta .consenso input{accent-color:#00736F}
+#richiesta .consenso:has(:focus-visible){outline:3px solid #00736F;outline-offset:3px;border-radius:8px}
+.interna #richiesta .errore{color:#A3341C;font-weight:650;max-width:none}
+.interna #richiesta [aria-invalid="true"]{border-bottom-color:#A3341C}
+#richiesta .azione{width:100%;justify-content:center;font-size:19px}
+@media(max-width:820px){.interna .contatto{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:12px}}
+
+@media(min-width:600px) and (max-width:820px){.interna .modello{grid-template-columns:150px minmax(0,1fr)!important;gap:28px!important}}
+
+
+.interna.chi-siamo h1{font-size:clamp(34px,4.7vw,74px)}
+@media(min-width:821px){
+  .interna .bottiglie>img{max-height:48svh;aspect-ratio:1.15;object-position:50% 34%}
+  .interna .pesi>img{max-height:min(44svh,380px);aspect-ratio:1.5}
+  .interna .cucina .confronto,.interna .cucina .confronto.attivo{max-height:min(44svh,380px);aspect-ratio:1.5}
+  .interna.casa h1{font-size:clamp(34px,3.6vw,66px)}
+}
+
+.interna .catalogo .acque-tutti{text-align:center;margin:0 auto clamp(10px,1.4vw,22px);max-width:none;font-size:clamp(18px,1.6vw,25px);font-weight:650;text-wrap:balance}
+@media(max-width:599px){.interna .modello{grid-template-columns:104px minmax(0,1fr);gap:20px}}
+
+.interna.casa h1{text-wrap:balance}
+@media(max-width:820px){.interna.casa .apertura h1{font-size:clamp(28px,7.7vw,46px)}}
+.tessera img[src*="erogatore"]{object-position:50% 12%}
+#richiesta textarea{resize:none}
+.nuovo-locale .rete{text-wrap:balance}
+@media(max-width:380px){.hero .ingressi{grid-template-rows:repeat(2,minmax(138px,1fr))}}
+@media(max-width:370px){.hero .ingressi{grid-template-rows:repeat(2,minmax(128px,1fr))}}
+.conti li,.tipi p{text-wrap:balance}
+@media(max-width:820px){
+  .interna .apertura>img{aspect-ratio:1.7;object-fit:cover}
+  .interna.casa .apertura>img{object-position:50% 34%}
+  .interna .pesi>img{aspect-ratio:1.7}
+  .interna .confronto.attivo{aspect-ratio:1.45}
+  .interna .bottiglie>img{aspect-ratio:1.25;object-position:50% 30%}
+  .due{grid-template-rows:repeat(5,auto);row-gap:0}
+  .due>div{display:grid;grid-row:span 5;grid-template-rows:subgrid}
+  .due ul{display:contents}
+  .due li{margin-top:9px}
+  .interna .due h3{font-size:18px}
+  .interna .modello{padding-block:6px;gap:12px}
+  .interna .modello p{margin-top:4px}
+  .interna .modello .misure{margin-top:4px}
+  .interna .catalogo .legenda{margin-top:12px;font-size:15px;line-height:1.35}
+  .interna .impianto img{aspect-ratio:1}
+  .impianto>div{padding:12px 14px}
+}
+
+
+
+.due li{--icona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.828 14.829a4 4 0 0 1-5.656 0 4 4 0 0 1 0-5.657 4 4 0 0 1 5.656 0'/%3E%3Cpath d='M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z'/%3E%3Cpath d='M8 12h5'/%3E%3C/svg%3E")}
+.due li:nth-child(2){--icona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E")}
+.due li:nth-child(3){--icona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11'/%3E%3Cpath d='M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z'/%3E%3Cpath d='M6 13h12'/%3E%3Cpath d='M6 17h12'/%3E%3C/svg%3E")}
+.due li:nth-child(4){--icona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1'/%3E%3Cpath d='M15 14a5 5 0 0 0-7.584 2'/%3E%3Cpath d='M9.964 6.825C8.019 7.977 9.5 13 8 15'/%3E%3C/svg%3E")}
+.due>div{--tinta:#FFD27F;--fondino:rgba(255,210,127,.14)}
+.due>.con{--tinta:#00625F;--fondino:rgba(0,115,111,.12)}
+.due ul{gap:clamp(14px,1.4vw,22px)}
+.due li{min-height:52px;padding-left:70px;display:flex;flex-direction:column;justify-content:center}
+.due li b{display:block;font-size:1.08em}
+.due li::before,.due .con li::before{left:0;top:50%;width:52px;height:52px;margin:-26px 0 0;border-radius:16px;background:var(--fondino)}
+.due li::after{content:"";position:absolute;left:12px;top:50%;width:28px;height:28px;margin-top:-14px;background:var(--tinta);-webkit-mask:var(--icona) center/contain no-repeat;mask:var(--icona) center/contain no-repeat}
+.interna .due h3{display:flex;align-items:center;gap:.4em}
+.interna .due h3::before{content:"";flex:none;width:.95em;height:.95em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14M19 5L5 19' stroke='%23FFD27F' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.interna .due .con h3::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12.5l6 6L20.5 6' fill='none' stroke='%2300736F' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+@media(max-width:820px){
+  .due li{min-height:0;padding:0;display:block;margin-top:14px}
+  .due li b{display:flex;align-items:center;min-height:36px;padding-left:44px;margin-bottom:4px;font-size:16px}
+  .due li::before,.due .con li::before{position:absolute;float:none;top:0;width:36px;height:36px;margin:0;border-radius:11px}
+  .due li::after{left:8px;top:8px;width:20px;height:20px;margin:0}
+  .interna .due h3{font-size:clamp(15px,4.3vw,18px);gap:6px}
+}
+
+.interna .bottiglie>img{aspect-ratio:1.25!important;object-position:50% 50%!important}
+.interna .impianto p,.interna .tessera p+p{text-wrap:balance}
+.interna .tessera p+p{margin-top:8px}
+@media(min-width:821px) and (max-width:1000px){.interna .tessera p{text-wrap:balance}}
+
+@media(min-width:821px){
+  .tre .griglia{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tre .tessera:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:clamp(16px,1.8vw,28px)}
+  .interna .tre .tessera:first-child img{width:100%;height:100%;aspect-ratio:2}
+  .interna .tre .tessera:nth-child(n+2) img{aspect-ratio:2.1}
+  .interna .tre .tessera p{text-wrap:balance;font-size:clamp(16px,1.25vw,20px)}
+  .interna .tre .tessera:first-child h2{font-size:clamp(30px,3.1vw,50px)}
+  .interna .tre .tessera:first-child p{margin-top:14px}
+  .interna .tre .tessera p+p{margin-top:12px;font-weight:650}
+}
+
+.interna .tessera img:is([src*="locale-utenze"],[src*="locale-erogatore"]){object-position:50% 0}
+
+.unito-tel{white-space:nowrap}
+@media(min-width:821px){.unito{white-space:nowrap}}
+
+.interna .modello h3:has(.unita){white-space:nowrap}
+.interna .modello h3:has(.unita) .litri{display:inline;margin:0}
+.unita{margin-left:.22em;font-size:clamp(19px,1.75vw,28px);font-weight:700;text-decoration:none;letter-spacing:0}
+@media(max-width:599px){
+  .interna .modello h3:has(.unita) .litri{font-size:clamp(23px,7.2vw,40px)}
+  .unita{font-size:17px}
 }

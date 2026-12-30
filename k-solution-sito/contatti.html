@@ -8,8 +8,8 @@
 <meta name="description" content="Lascia nome e telefono: un consulente ti richiama e ti aiuta a scegliere l'impianto per il locale o per la casa.">
 <meta name="theme-color" content="#042A30">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23042A30'/%3E%3Cpath d='M16 3V14M16 14L6 29M16 14L26 29' fill='none' stroke='%23FFD27F' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<!-- Superficie · Archivo variabile locale (OFL 1.1) · Video di Claudia, K-Solution. -->
-<link rel="stylesheet" href="stile.css">
+
+<link rel="stylesheet" href="stile.css?v=3019">
 </head>
 <body class="interna contatti">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -30,37 +30,22 @@
         </div>
       </details>
       <a href="servizi.html">Servizi</a>
-      <a href="collabora.html">Collabora con noi</a>
+      <a href="collabora.html">Il tuo locale</a>
       <a href="contatti.html" aria-current="page">Contatti</a>
     </nav></header>
 <main id="contenuto">
 <div class="contatto"><div class="introduzione"><h1>Lascia il numero, ti <span class="ac">richiamiamo</span></h1>
 <div><p>Un consulente ti ascolta e ti aiuta a scegliere.</p></div></div>
 <form id="richiesta" method="post">
-<div class="recapiti">
+<input type="hidden" name="per" value="">
 <div class="campo"><label for="nome">Nome</label>
 <input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="err339" required>
 <p class="errore" id="err339" hidden>Scrivi il nome.</p></div>
 <div class="campo"><label for="telefono">Telefono</label>
 <input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="err340 err341" required>
 <p class="errore" id="err340" hidden>Serve un numero per richiamarti.</p><p class="errore" id="err341" hidden>Controlla il numero: sembra incompleto.</p></div>
-<div class="campo"><label for="email">Email (facoltativa)</label>
-<input id="email" name="email" type="email" autocomplete="email" aria-describedby="err342">
-<p class="errore" id="err342" hidden>Controlla l'email: manca qualcosa.</p></div>
-</div>
-<fieldset class="per"><legend>Cosa riguarda la richiesta?</legend><div>
-<label><input name="per" type="radio" value="locale" aria-describedby="err343" required><span>Il mio locale</span></label>
-<label><input name="per" type="radio" value="casa" aria-describedby="err343" required><span>Casa mia</span></label>
-<label><input name="per" type="radio" value="collaborazione" aria-describedby="err343" required><span>Una collaborazione</span></label></div><p class="errore" id="err343" hidden>Scegli: locale, casa o collaborazione.</p></fieldset>
-<fieldset class="acqua"><legend>Che acqua vorresti? (facoltativo, anche più di una)</legend><div>
-<label><input name="acqua" type="checkbox" value="Liscia"><span>Liscia</span></label>
-<label><input name="acqua" type="checkbox" value="Frizzante leggera"><span>Frizzante leggera</span></label>
-<label><input name="acqua" type="checkbox" value="Frizzante decisa"><span>Frizzante decisa</span></label>
-<label><input name="acqua" type="checkbox" value="Calda"><span>Calda</span></label>
-<label><input name="acqua" type="checkbox" value="Idrogenata"><span>Idrogenata</span></label>
-<label><input name="acqua" type="checkbox" value="Non lo so ancora"><span>Non lo so ancora</span></label></div></fieldset>
-<div class="campo"><label for="domanda">Cosa ti serve? Un impianto, un servizio per il locale o una domanda (facoltativo)</label>
-<textarea name="domanda" id="domanda" rows="2" placeholder="Per esempio: sopra banco, 40 litri l'ora"></textarea></div>
+<div class="campo"><label for="domanda">Cosa ti serve? <span>(facoltativo)</span></label>
+<textarea name="domanda" id="domanda" rows="2" placeholder="Es. acqua frizzante per un bar"></textarea></div>
 <div><label class="consenso"><input type="checkbox" name="privacy" required aria-describedby="err344">
 <span>Ho letto l'<a href="privacy.html" target="_blank" rel="noopener">informativa privacy</a></span></label><p class="errore" id="err344" hidden>Per inviare, spunta la casella della privacy.</p></div>
 <div><p class="errore" id="err345" hidden>La richiesta non è partita. I dati sono ancora qui: riprova tra poco.</p>
@@ -75,12 +60,12 @@
 <a class="voce" href="casa.html">Casa</a>
 <a class="voce" href="servizi.html">Servizi</a>
 <a class="voce" href="chi-siamo.html">Chi siamo</a>
-<a class="voce" href="collabora.html">Collabora con noi</a>
+<a class="voce" href="collabora.html">Il tuo locale</a>
 <a class="voce" href="contatti.html">Contatti</a></nav>
   <a class="rimando" href="contatti.html">Richiedi una consulenza</a>
   <div class="dati"><p>Ksolution S.r.l.s. · Sede legale: via delle Giunchiglie 41, 00172&nbsp;Roma · P.IVA 17929781007</p><div><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a></div></div>
 </footer>
-<script src="a-capo.js"></script>
-<script src="mare.js"></script>
+<script src="a-capo.js?v=3013"></script>
+<script src="mare.js?v=2912"></script>
 </body>
 </html>
