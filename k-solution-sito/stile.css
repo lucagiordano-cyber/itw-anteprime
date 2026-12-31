@@ -788,16 +788,82 @@ footer .voce:hover,.dati a:hover{text-decoration:underline;text-underline-offset
 .impianto>div{padding:14px 18px 20px}
 .interna .impianto h3{font-size:clamp(20px,1.6vw,25px);line-height:1.15;letter-spacing:-.015em;font-stretch:108%}
 .interna .impianto p{font-size:clamp(16px,1.1vw,17.5px);line-height:1.4;margin-top:8px;max-width:none;text-wrap:pretty}
-.presto{display:inline-block;margin-top:12px;border:2px solid var(--sole);color:var(--sole);font-size:16px;font-weight:750;line-height:1;padding:7px 11px;border-radius:12px}
-@media(min-width:821px) and (max-width:1100px){.impianti{gap:12px}.impianto>div{padding:12px 14px 16px}.interna .impianto h3{font-size:19px}}
+
+.presto{display:flex;align-items:center;min-height:48px;margin-top:16px;color:var(--sole);font-size:16px;font-weight:750;line-height:1.2}
+@media(min-width:821px){
+  
+  .impianto{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+  .impianto>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .impianto :is(.apri,.presto){align-self:end}
+}
+@media(min-width:821px) and (max-width:1100px){.impianti{gap:12px}.impianto>div{padding:12px 12px 14px}.interna .impianto h3{font-size:19px}.con-schede .apri{gap:8px;padding-inline:10px}.con-schede .apri::after{width:20px}}
 .interna footer .rimando{justify-content:flex-start}
 @media(max-width:820px){
   .impianti{grid-template-columns:minmax(0,1fr);gap:12px}
-  .impianto{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center}
+  .impianto{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center}
   .interna .impianto img{height:100%;aspect-ratio:.95}
   .impianto>div{padding:14px 16px}
-  .presto{margin-top:8px}
+  .presto{margin-top:4px;min-height:32px}
+  .con-schede .apri{margin-top:10px;gap:8px;padding-inline:10px}
+  .con-schede .apri::after{width:22px}
 }
+
+
+.apri{display:none}
+.con-schede .apri{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin-top:16px;padding:10px 14px;border:2px solid var(--sole);border-radius:var(--giro-tasto);background:none;color:var(--testo);font-size:16px;font-weight:700;line-height:1.2;text-align:left;cursor:pointer}
+.con-schede .apri::before{content:"";position:absolute;inset:0}
+.apri::after{content:"";flex:none;width:26px;height:14px;background:var(--sole);clip-path:polygon(0 42%,83% 42%,66% 11%,73% 0,100% 50%,73% 100%,66% 89%,83% 58%,0 58%)}
+@media(hover:hover){
+  .con-schede .impianto:has(.apri):hover{box-shadow:0 0 0 2px var(--sole)}
+  .con-schede .impianto:hover .apri{background:var(--sole);color:#042a30}
+  .con-schede .impianto:hover .apri::after{background:#042a30}
+}
+.con-schede .apri:focus-visible{outline:0}
+.con-schede .impianto:has(.apri:focus-visible){outline:3px solid var(--sole);outline-offset:3px}
+
+
+html.ferma{overflow:hidden;scrollbar-gutter:stable}
+.scheda{--foto:min(560px,calc(100vh - 176px),calc((100vw - 32px) * .56));--foto:min(560px,calc(100dvh - 176px),calc((100vw - 32px) * .56));position:fixed;inset:0;margin:auto;padding:0;border:0;width:calc(var(--foto) + 420px);max-width:calc(100vw - 32px);height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);border-radius:var(--giro);overflow:hidden;background:#042A30;color:var(--testo);box-shadow:0 30px 80px rgb(0 0 0 / .55)}
+.scheda[open]{display:flex;flex-direction:column}
+.scheda::backdrop{background:rgb(1 14 18 / .82)}
+.scheda-corpo{display:grid;grid-template-columns:var(--foto) minmax(0,1fr);min-height:0;overflow:auto;overscroll-behavior:contain}
+.scheda-foto{display:flex;flex-direction:column;align-self:stretch;background:#012a33}
+.interna .scheda-grande img{aspect-ratio:1;object-fit:cover}
+.miniature{display:flex;justify-content:center;gap:10px;padding:12px 16px 16px}
+.scheda .miniature button{flex:0 1 72px;min-width:44px;aspect-ratio:1;padding:0;border:3px solid transparent;border-radius:14px;overflow:hidden;background:none;cursor:pointer}
+.scheda .miniature button[aria-pressed="true"]{border-color:var(--sole)}
+.interna .miniature img{height:100%;aspect-ratio:1;object-fit:cover}
+.scheda-testo{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:76px 36px 36px}
+.interna .scheda h2{margin:0;max-width:none;font-size:clamp(26px,2.4vw,34px);line-height:1.08}
+.interna .scheda .sottotitolo{margin-top:10px;max-width:none;font-size:18px;font-weight:650;line-height:1.3}
+.scheda dl{margin:22px 0 0}
+.scheda dl>div{padding:13px 0;border-top:var(--riga)}
+.scheda dt{color:var(--sole);font-size:16px;font-weight:700;line-height:1.35}
+.scheda dd{margin:3px 0 0;font-size:18px;line-height:1.35;text-wrap:balance}
+.interna .scheda .azione{margin-top:18px;width:100%}
+.scheda .chiudi{position:absolute;top:14px;right:14px;z-index:1;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#F6FCF8;color:#06292D;box-shadow:0 4px 18px rgb(0 0 0 / .35);cursor:pointer}
+@media(max-width:820px){
+  .scheda{inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:var(--giro) var(--giro) 0 0}
+  .scheda-corpo{display:block}
+  .interna .scheda-grande img{max-height:40vh;max-height:40dvh;object-fit:contain}
+  .miniature{padding:8px 16px 10px}
+  .scheda .miniature button{flex-basis:60px}
+  .scheda-testo{display:block;padding:8px 20px calc(20px + env(safe-area-inset-bottom))}
+  .interna .scheda h2{font-size:26px}
+  .interna .scheda .sottotitolo{margin-top:6px;font-size:17px}
+  .scheda dl{margin-top:14px}
+  .scheda dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0}
+  .scheda dd{margin:0;font-size:17px}
+  .interna .scheda .azione{margin-top:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .scheda[open]{animation:scheda-entra .28s var(--curva)}
+  .scheda[open]::backdrop{animation:velo .28s ease-out}
+  @media(max-width:820px){.scheda[open]{animation:scheda-sale .34s var(--curva)}}
+}
+@keyframes scheda-entra{from{opacity:0;transform:translateY(16px)}}
+@keyframes scheda-sale{from{transform:translateY(100%)}}
+@keyframes velo{from{opacity:0}}
 
 
 .interna.chi-siamo .origine p+p{margin-top:18px}
